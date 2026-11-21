@@ -9,7 +9,6 @@ const metadataItems = [
   { label: "OUR LINEAGE", value: "159 Years of Ayurvedic Tradition" },
   { label: "OUR JOURNEY", value: "From Rajasthan to Gwalior" },
   { label: "OUR HERITAGE", value: "Preserved in Handwritten Family Records (Pothis)" },
-  { label: "MANUFACTURING LICENCE", value: "25D/23/99 (Established in 1999)" },
 ];
 
 // Each card bullet carries the writer's full line (shown on mobile, where the
@@ -79,19 +78,19 @@ export function Heritage() {
               </p>
             </div>
 
-            {/* 4-Item Metadata Strip */}
-            <div className="grid grid-cols-2 gap-y-4 gap-x-6 border-y border-[#DFCDB7] py-4 sm:grid-cols-4 sm:gap-x-4">
+            {/* Metadata strip: one column on phones, three equal columns with hairline dividers above */}
+            <dl className="grid grid-cols-1 divide-y divide-[#DFCDB7] border-y border-[#DFCDB7] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {metadataItems.map((item) => (
-                <div key={item.label} className="flex flex-col">
-                  <span className="font-sans text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#8C5E28]">
+                <div key={item.label} className="flex flex-col gap-1.5 px-0 py-4 sm:px-5 sm:py-5 sm:first:pl-0 sm:last:pr-0">
+                  <dt className="font-sans text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.2em] text-[#8C5E28]">
                     {item.label}
-                  </span>
-                  <span className="mt-1 font-sans text-sm sm:text-[15px] font-bold text-[#2A1808]">
+                  </dt>
+                  <dd className="font-serif text-lg sm:text-xl font-medium leading-snug text-[#2A1808] text-balance [font-variant-numeric:lining-nums]">
                     {item.value}
-                  </span>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             {/* Bio Paragraph */}
             <div className="flex flex-col gap-3">
