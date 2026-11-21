@@ -33,7 +33,7 @@ export default function CommunityPage() {
             Real Rituals, Real Stories
           </Heading>
           <Text className="max-w-measure">
-            This page is reserved for stories from people who actually practice these rituals —
+            This page is reserved for stories from people who actually practice these rituals,
             on video and in writing. We publish nothing here until a real customer shares it with
             us.
           </Text>

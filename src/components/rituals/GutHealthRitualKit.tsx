@@ -40,19 +40,19 @@ interface ScheduleRow {
 }
 
 const SCHEDULE_DATA: ScheduleRow[] = [
-  { day: 1, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "— Rest —", midMorning: "— Rest —", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
-  { day: 2, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "— Rest —", midMorning: "— Rest —", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
-  { day: 3, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "— Rest —", midMorning: "— Rest —", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
-  { day: 4, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest (Colon repose) —" },
-  { day: 5, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest (Colon repose) —" },
-  { day: 6, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest (Colon repose) —" },
+  { day: 1, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "Rest", midMorning: "Rest", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
+  { day: 2, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "Rest", midMorning: "Rest", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
+  { day: 3, phase: "Phase 1: Koshtha-Shodhana", phaseId: "phase1", morning: "Rest", midMorning: "Rest", lunch: "Avipattikar (1/2 Scoop: 1.5g) + 100 steps", bedtime: "Ezee Churna (1 Scoop: 3–5g in warm water)" },
+  { day: 4, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest (Colon repose)" },
+  { day: 5, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest (Colon repose)" },
+  { day: 6, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest (Colon repose)" },
   { day: 7, phase: "Phase 2: Mid-Reset Day", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1/2 Scoop: 1.5g Half Dose)*", bedtime: "Ezee Churna (1 Scoop: 3g in warm water)", specialNote: "Avipattikar halved to prevent double-purgation" },
-  { day: 8, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest (Colon repose) —" },
-  { day: 9, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest (Colon repose) —" },
+  { day: 8, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest (Colon repose)" },
+  { day: 9, phase: "Phase 2: Yakrit & Agni Reset", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest (Colon repose)" },
   { day: 10, phase: "Phase 2: Mid-Reset Day", phaseId: "phase2", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1/2 Scoop: 1.5g Half Dose)*", bedtime: "Ezee Churna (1 Scoop: 3g in warm water)", specialNote: "Avipattikar halved to prevent double-purgation" },
-  { day: 11, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest —" },
-  { day: 12, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest —" },
-  { day: 13, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "— Rest —" },
+  { day: 11, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest" },
+  { day: 12, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest" },
+  { day: 13, phase: "Phase 3: Rasayana Transition", phaseId: "phase3", morning: "Bhoomi Amla (1 Scoop: 50ml shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Rest" },
   { day: 14, phase: "Phase 3: Final Seal Day", phaseId: "phase3", morning: "Bhoomi Amla (Final 11th-day shot)", midMorning: "Yashtimadhu (1-2 Tabs + 5 breaths)", lunch: "Avipattikar (1 Full Scoop: 3g Savor)", bedtime: "Ezee Churna (Final 1 Scoop: 3g seal)", specialNote: "Final seal before moving to lifelong 2-product Dinacharya" },
 ];
 
@@ -589,9 +589,6 @@ export function GutHealthRitualKit() {
                     : "bg-brand-off-white text-brand-primary border-brand-sand hover:border-brand-primary/40"
                 }`}
               >
-                <span className={`font-sans text-[12px] font-bold uppercase tracking-widest ${selectedProductIndex === idx ? "text-brand-sand" : "text-brand-leaf-green"}`}>
-                  Formula 0{idx + 1}
-                </span>
                 <span className="font-serif text-base font-bold mt-1">{prod.name}</span>
                 <span className={`font-sans text-xs mt-1 ${selectedProductIndex === idx ? "text-brand-ivory/90" : "text-brand-primary/82"}`}>
                   {prod.mrp} &middot; {prod.netWeight}
@@ -833,7 +830,7 @@ export function GutHealthRitualKit() {
                     Nearly 159 years ago, our ancestors journeyed from Rajasthan to the vibrant heart of Gwalior, establishing a lineage of healing around Maharaj Bada. Practicing as Hakims, they prepared every churna, syrup, and tablet by hand, guided by classical Shastras and an unwavering reverence for nature.
                   </p>
                   <p>
-                    This clinical wisdom was meticulously recorded in handwritten formulation diaries—our family <em>Pothis</em>—passed down through generations. In 1999, our father fulfilled a lifelong dream by setting up our dedicated manufacturing facility in Gwalior under License Number <strong>25D/23/99</strong>, ensuring these sacred formulas could be preserved without compromise.
+                    This clinical wisdom was meticulously recorded in handwritten formulation diaries, our family <em>Pothis</em>, passed down through generations. In 1999, our father fulfilled a lifelong dream by setting up our dedicated manufacturing facility in Gwalior under License Number <strong>25D/23/99</strong>, ensuring these sacred formulas could be preserved without compromise.
                   </p>
                   <p>
                     In creating <em>The Unhurried Gut Health Ritual Kit</em>, we invite you to honor not just the herbs, but the rhythm with which you consume them. True healing begins when we slow down, respect our digestive fire (Agni), and grant the body the time it needs to restore itself.

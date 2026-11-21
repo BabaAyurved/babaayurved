@@ -181,10 +181,13 @@ export function ProductCutoutShowcase() {
 
         <div className="absolute bottom-3 left-3 right-3 z-10 rounded-xs border border-brand-sand/60 bg-brand-off-white/90 p-3 backdrop-blur-md">
           <span className="block font-sans text-[13px] font-semibold uppercase tracking-label text-brand-leaf-green">
-            Desha &amp; Kala &middot; Classical Ethnobotany
+            Rooted in Tradition &middot; Sourced with Care
           </span>
           <span className="block font-serif text-sm font-medium text-brand-primary">
-            Triphala &middot; Ashwagandha &middot; Shilajit &mdash; Central Indian Terroir
+            Triphala &middot; Ashwagandha &middot; Shilajit
+          </span>
+          <span className="block font-sans text-xs text-tone-muted">
+            Sourced from the heart of Central India.
           </span>
         </div>
       </div>

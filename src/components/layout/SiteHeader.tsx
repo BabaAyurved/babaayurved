@@ -27,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0A0D11]/95 px-6 py-4 md:px-12 backdrop-blur-xl text-white shadow-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between">
         {/* Brand Wordmark & Authentic Logo (Top-Left) */}
         <Link 
           href="/" 
@@ -42,6 +42,15 @@ export function SiteHeader() {
             priority
             alt="Baba Ayurved Pharmacy"
           />
+        </Link>
+
+        {/* About Us: centred in the bar on mobile only (the pill nav covers lg+). Plain tracked caps. */}
+        <Link
+          href="/about"
+          aria-current={pathname === "/about" ? "page" : undefined}
+          className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap py-2 pl-[0.28em] font-sans text-[11px] font-semibold uppercase tracking-[0.28em] transition-colors hover:text-white md:hidden ${pathname === "/about" ? "text-white" : "text-white/75"}`}
+        >
+          About Us
         </Link>
 
         {/* Center Floating Pill Menu */}
@@ -122,6 +131,14 @@ export function SiteHeader() {
           </Link>
 
           <Link
+            href="/about"
+            style={{ color: "rgba(255, 255, 255, 0.85)" }}
+            className="rounded-full px-4 py-2 font-sans text-xs font-semibold hover:text-white hover:bg-white/10 transition-colors"
+          >
+            About Us
+          </Link>
+
+          <Link
             href="/community"
             style={{ color: "rgba(255, 255, 255, 0.85)" }}
             className="rounded-full px-4 py-2 font-sans text-xs font-semibold hover:text-white hover:bg-white/10 transition-colors"
@@ -135,7 +152,7 @@ export function SiteHeader() {
           <Link
             href="/account"
             style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md"
+            className="hidden h-10 w-10 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md md:flex"
             aria-label="Account profile"
           >
             <User className="h-4 w-4" />
@@ -222,6 +239,13 @@ export function SiteHeader() {
               className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
             >
               Rituals
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
+            >
+              About Us
             </Link>
             <Link
               href="/community"

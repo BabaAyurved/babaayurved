@@ -69,6 +69,7 @@ export function SiteFooter() {
               <ul className="flex flex-col gap-1.5">
                 <li><Link href="/shop" className={linkClass}>Full Catalogue</Link></li>
                 <li><Link href="/shop" className={linkClass}>Classical Preparations</Link></li>
+                <li><Link href="/about" className={linkClass}>About Us</Link></li>
                 <li><Link href="/community" className={linkClass}>Community Stories</Link></li>
                 <li><Link href="/#heritage" className={linkClass}>Family Heritage</Link></li>
                 <li><Link href="/#provenance" className={linkClass}>Botanical Herbarium</Link></li>

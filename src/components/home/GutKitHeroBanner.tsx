@@ -50,11 +50,12 @@ export function GutKitHeroBanner() {
             </p>
 
             <div className="flex flex-col gap-2.5 border-y border-[#DFCDB7] py-4">
-              {phases.map((phase, i) => (
+              {phases.map((phase) => (
                 <div key={phase.days} className="flex items-baseline gap-3">
-                  <span className="shrink-0 font-sans text-sm font-bold text-[#8C5E28]">
-                    {i + 1}.
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.45rem] size-1.5 shrink-0 self-start rounded-full bg-[#C49A45]"
+                  />
                   <p className="font-sans text-sm text-brand-primary">
                     <span className="font-semibold">{phase.name}</span>
                     <span className="text-brand-primary/68"> ({phase.days}) &middot; {phase.formula}</span>
@@ -75,7 +76,7 @@ export function GutKitHeroBanner() {
             </div>
 
             <p className="font-sans text-sm text-brand-primary/60">
-              AYUSH-compliant &middot; Lic. 25D/23/99 &middot; No synthetic binders
+              Lic. 25D/23/99 &middot; No synthetic binders
             </p>
           </div>
         </div>

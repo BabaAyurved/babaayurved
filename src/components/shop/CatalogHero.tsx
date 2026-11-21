@@ -86,7 +86,7 @@ export function CatalogHero() {
           </div>
 
           <p className="mt-4 text-center font-sans text-xs text-[#D6C4B0]/70">
-            5 of our most-loved formulations &mdash; the full 174-piece formulary is listed below.
+            5 of our most-loved formulations. The full 174-piece formulary is listed below.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

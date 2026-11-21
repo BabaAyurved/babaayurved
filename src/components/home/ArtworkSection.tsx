@@ -11,7 +11,6 @@ import { Container } from "@/components/ui/Container";
 
 interface StepData {
   id: string;
-  stepNumber: string;
   treatment: Treatment;
   name: string;
   sanskrit: string;
@@ -29,15 +28,14 @@ interface StepData {
 const steps: readonly StepData[] = [
   {
     id: "dinacharya",
-    stepNumber: "01",
     treatment: "sunray",
-    name: "Sunray dots",
-    sanskrit: "दिनचर्या · Dawn Solar Vitality",
+    name: "Sunray Dots",
+    sanskrit: "दिनचर्या · Dinacharya",
     application: "Primary Amber Glass Packaging",
     ritualPhase: "Morning Ritual",
     timeframe: "Brahma Muhurta (Dawn)",
     description:
-      "Solar halos marking daily morning formulations that awaken digestive clarity.",
+      "Inspired by the warmth and energy of the morning.",
     productGuidance: {
       phase: "Morning Awakening",
       action: "Take 2 Triphala capsules with warm mountain spring water at sunrise.",
@@ -46,15 +44,14 @@ const steps: readonly StepData[] = [
   },
   {
     id: "ratricharya",
-    stepNumber: "02",
     treatment: "halfmoon",
-    name: "Half-moon ring",
-    sanskrit: "रात्रिचर्या · Dusk Lunar Repose",
+    name: "Half-Moon Ring",
+    sanskrit: "रात्रिचर्या · Ratricharya",
     application: "Secondary Archival Cotton Carton",
     ritualPhase: "Evening Repose",
     timeframe: "Sandhya Kala (Twilight)",
     description:
-      "A cooling crescent mark for evening grounding preparations.",
+      "A gentle reminder of the calm and stillness of the evening.",
     productGuidance: {
       phase: "Evening Peristalsis",
       action: "Take 1 Triphala capsule before sleep with lukewarm water or organic cow's ghee.",
@@ -63,15 +60,14 @@ const steps: readonly StepData[] = [
   },
   {
     id: "rasayana",
-    stepNumber: "03",
     treatment: "rays",
-    name: "Radiating lines",
-    sanskrit: "रसायन · Seasonal Rejuvenation",
+    name: "Radiating Lines",
+    sanskrit: "रसायन · Rasayana",
     application: "Seasonal & Single-Origin Editions",
     ritualPhase: "Seasonal Cycles",
     timeframe: "Ritu-Sandhi (Solstices)",
     description:
-      "Radiating rays reserved for rare, single-origin seasonal harvest batches.",
+      "Inspired by seasonal changes and the natural cycles of life, and carried on our rare, single-origin seasonal harvest batches.",
     productGuidance: {
       phase: "Full Tridoshic Balance",
       action: "A 90-day continuous rasayana cycle during autumn and spring seasonal pivots.",
@@ -117,39 +113,37 @@ export function ArtworkSection() {
           <div className="flex flex-col gap-8 lg:col-span-7 xl:col-span-7">
             {/* Header Lockup */}
             <Reveal>
-              <div className="inline-flex items-center rounded-full border border-[#C49A45]/40 bg-[#F4EADA]/80 px-4 py-1.5 shadow-xs mb-5">
-                <span className="font-sans text-[13px] font-bold uppercase tracking-[0.25em] text-[#5C2E06]">
-                  Indigenous Art Stewardship · GI Tag #442
-                </span>
-              </div>
-
               <h2
                 id="artwork-heading"
-                className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-medium tracking-tight text-[#2A1808] leading-[1.1] mb-5"
+                className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3rem] font-medium tracking-tight text-[#2A1808] leading-[1.12] mb-5 max-w-[20ch]"
               >
-                Artwork that is not ours to draw.
+                Some Art Is Meant to Be Honoured, Not Copied.
               </h2>
 
-              <p className="font-serif text-base sm:text-lg md:text-xl font-normal leading-relaxed text-[#3E240C]">
-                Authentic Gond art from Madhya Pradesh, protected under a formal GI tag.
-              </p>
+              <div className="flex flex-col gap-3.5">
+                <p className="font-serif text-base sm:text-lg md:text-xl font-normal leading-relaxed text-[#3E240C]">
+                  The beautiful Gond art of Madhya Pradesh carries generations of stories, traditions and creativity. It belongs to the communities and artists who have kept this art alive.
+                </p>
+                <p className="font-serif text-sm sm:text-base font-normal leading-relaxed text-[#3E240C]/80">
+                  At Baba Ayurveda, we believe that appreciating traditional art also means respecting the people behind it. That&rsquo;s why we support authentic Gond artwork and recognise its protection under the Geographical Indication (GI) tag.
+                </p>
+              </div>
             </Reveal>
 
             {/* Archival Non-Imitation Covenant Card */}
             <Reveal delay={0.05}>
               <div className="relative rounded-2xl border border-[#E6D3BA] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_8px_24px_rgba(62,36,12,0.03)]">
-                <div className="mb-2.5 flex items-center justify-between gap-2 flex-wrap">
-                  <h3 className="font-serif text-base sm:text-lg font-semibold text-[#2A1808]">
-                    Our Non-Imitation Covenant
-                  </h3>
-                  <span className="font-sans text-[12px] font-semibold text-[#5C2E06] shrink-0">
-                    #AU-442/2023
-                  </span>
-                </div>
+                <h3 className="mb-2.5 font-serif text-base sm:text-lg font-semibold text-[#2A1808]">
+                  Our Promise to the Artists
+                </h3>
 
-                <blockquote className="border-l-2 border-[#C49A45]/60 pl-3.5 my-1 text-xs sm:text-sm font-serif italic text-[#2A1808] leading-relaxed">
-                  &ldquo;Commissioned pieces carry the artist&rsquo;s name, village, and GI license record.&rdquo;
+                <blockquote className="border-l-2 border-[#C49A45]/60 pl-3.5 my-1 font-serif text-sm sm:text-base italic text-[#2A1808] leading-relaxed">
+                  &ldquo;We believe every artist deserves recognition for their work.&rdquo;
                 </blockquote>
+
+                <p className="mt-3 font-sans text-xs sm:text-sm leading-relaxed text-[#3E240C]/85">
+                  Every commissioned artwork carries the artist&rsquo;s name, village and GI licence details. We want the people who create this art to receive the respect and recognition they deserve.
+                </p>
               </div>
             </Reveal>
 
@@ -157,7 +151,7 @@ export function ArtworkSection() {
             <Reveal delay={0.1}>
               <div className="flex flex-col gap-2">
                 <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#3E240C]">
-                  The Brand&rsquo;s Surround Language
+                  Our Design Inspiration
                 </span>
                 <div className="flex flex-col gap-2.5" role="tablist" aria-label="Brand Surround System Steps">
                   {steps.map((step, idx) => {
@@ -183,16 +177,6 @@ export function ArtworkSection() {
                       >
                         {/* Always-visible compact row */}
                         <div className="flex items-center gap-3.5">
-                          <div
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors ${
-                              isActive
-                                ? "bg-[#3E240C] text-[#FBF7F3] shadow-xs"
-                                : "bg-[#F0E4D3] text-[#5C2E06]"
-                            }`}
-                          >
-                            {step.stepNumber}
-                          </div>
-
                           <div className="flex flex-1 flex-wrap items-center gap-2">
                             <span className="font-serif text-base font-semibold text-[#2A1808]">
                               {step.name}
@@ -224,7 +208,7 @@ export function ArtworkSection() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             transition={{ duration: 0.25 }}
-                            className="flex flex-col gap-1 pl-[46px]"
+                            className="flex flex-col gap-1"
                           >
                             <span className="font-serif text-xs text-[#8A6220] italic font-medium">
                               {step.sanskrit} &middot; {step.timeframe}
@@ -260,22 +244,10 @@ export function ArtworkSection() {
                   />
                 </div>
 
-                {/* Top Provenance Badges (Pure typography, no generic icons) */}
-                <div className="relative z-10 flex items-center justify-between gap-2 border-b border-[#E6D3BA]/60 pb-3.5 mb-5">
-                  <span className="font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-[#5C5E27] bg-[#5C5E27]/10 px-3 py-1 rounded-full">
-                    GI Tag Compliant
-                  </span>
-
-                  <span className="font-mono text-xs font-semibold text-[#3E240C] tracking-wider">
-                    BATCH #042/100
-                  </span>
-                </div>
-
-                {/* Jar/bottle silhouette assembles itself in bands on every step change —
-                    driven by the same tap state as the stepper, not hover (hover never
-                    fires on a touchscreen, which is most of this site's traffic). */}
+                {/* The product for the active step, shown whole. Driven by the same tap state
+                    as the stepper, not hover (hover never fires on a touchscreen). */}
                 <div className="relative z-10 flex flex-col items-center justify-center">
-                  <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[3/4]">
+                  <div className="relative w-full max-w-[300px] sm:max-w-[340px] aspect-[4/5]">
                     <ArtworkProductReveal activeIndex={activeStepIndex} className="h-full w-full" />
                   </div>
 
@@ -318,7 +290,7 @@ export function ArtworkSection() {
                           {activeStep.productGuidance.phase}
                         </span>
                         <span className="font-sans text-[12px] text-[#A87E30] font-semibold tracking-wider uppercase">
-                          Step {activeStep.stepNumber} of 03
+                          {activeStep.ritualPhase}
                         </span>
                       </div>
 

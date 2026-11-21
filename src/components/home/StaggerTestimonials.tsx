@@ -68,7 +68,7 @@ function TestimonialCard({ position, testimonial, handleMove, cardSize }: Testim
           isCenter ? "text-brand-ivory/90" : "text-brand-primary/72"
         )}
       >
-        &mdash; {testimonial.by}
+        {testimonial.by}
       </p>
     </div>
   );

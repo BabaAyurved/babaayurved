@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ArrowRight } from "lucide-react";
 import { RosetteSurround } from "@/components/brand/RosetteSurround";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -13,6 +14,7 @@ import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { imageSlots } from "@/content/assets";
 import { ritualBySlug, rituals, type RitualSlug } from "@/content/rituals";
+import { isStepMode, ritualSteps, stepHref } from "@/content/ritual-steps";
 import { GutHealthRitualKit } from "@/components/rituals/GutHealthRitualKit";
 
 /** Short, specific credit lines tying each temporary photograph to its ritual. */
@@ -62,6 +64,8 @@ async function RitualContent({ params }: { params: PageProps<"/rituals/[slug]">[
   const index = rituals.findIndex((item) => item.slug === ritual.slug);
   const next = rituals[(index + 1) % rituals.length];
   const slot = imageSlots[ritual.slug];
+  // The three daily rituals have a page per step; the list below links into them.
+  const steps = isStepMode(ritual.slug) ? ritualSteps[ritual.slug] : [];
 
   return (
     <>
@@ -75,7 +79,7 @@ async function RitualContent({ params }: { params: PageProps<"/rituals/[slug]">[
               All rituals
             </Link>
             <Eyebrow>
-              {ritual.number} &middot; {ritual.term}
+              {ritual.term}
             </Eyebrow>
             <Heading as="h1" size="display" id="ritual-heading">
               {ritual.name}
@@ -108,20 +112,43 @@ async function RitualContent({ params }: { params: PageProps<"/rituals/[slug]">[
       <Section tone="paper-deep" spacing="default" aria-labelledby="ritual-sequence-heading">
         <Container className="grid gap-10 md:grid-cols-12 md:gap-10">
           <Heading as="h2" size="section" id="ritual-sequence-heading" className="md:col-span-4">
-            {ritual.sequence.length > 0 ? "The proposed sequence" : "What this page will hold"}
+            {steps.length > 0 ? "The steps" : ritual.sequence.length > 0 ? "The proposed sequence" : "What this page will hold"}
           </Heading>
 
           <div className="flex flex-col gap-10 md:col-span-7 md:col-start-6">
-            {ritual.sequence.length > 0 && (
+            {steps.length > 0 && (
               <ol className="flex flex-col">
-                {ritual.sequence.map((step, i) => (
+                {steps.map((step) => (
+                  <li key={step.id} className="border-t border-solid border-tone last:border-b">
+                    <Link
+                      href={stepHref(ritual.slug as "morning" | "evening" | "rasayana", step.id)}
+                      className="group flex items-center gap-5 py-4 transition-colors hover:bg-paper/60"
+                    >
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="font-serif text-body">{step.practice}</span>
+                        <span className="font-sans text-value italic text-tone-muted">{step.term}</span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-5 shrink-0 text-tone-accent transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {steps.length === 0 && ritual.sequence.length > 0 && (
+              <ol className="flex flex-col">
+                {ritual.sequence.map((step) => (
                   <li
                     key={step.practice}
                     className="flex items-baseline gap-5 border-t border-solid border-tone py-4 last:border-b"
                   >
-                    <span className="w-6 shrink-0 font-sans text-label tracking-label text-tone-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-2.5 size-1.5 shrink-0 self-start rounded-full bg-current text-tone-accent"
+                    />
                     <span className="font-serif text-body">
                       {step.practice}
                       {step.term && (

@@ -16,7 +16,6 @@ export type RitualSlug = "morning" | "evening" | "rasayana" | "unhurried-gut-hea
 
 export type Ritual = {
   slug: RitualSlug;
-  number: string;
   name: string;
   /** Classical frame the collection is drawn from. */
   term: string;
@@ -33,7 +32,6 @@ export type Ritual = {
 export const rituals: readonly Ritual[] = [
   {
     slug: "morning",
-    number: "01",
     name: "The Morning",
     term: "Dinacharya",
     summary: "The classical morning, compressed to what a person will actually do.",
@@ -50,7 +48,6 @@ export const rituals: readonly Ritual[] = [
   },
   {
     slug: "evening",
-    number: "02",
     name: "The Evening",
     term: "Ratricharya",
     summary: "A slow turn from the day to sleep, anchored to what you already do at night.",
@@ -66,7 +63,6 @@ export const rituals: readonly Ritual[] = [
   },
   {
     slug: "rasayana",
-    number: "03",
     name: "The Rasayana",
     term: "Daily practice",
     summary: "The classical texts do not treat rasayana as a single jar. They describe how you live.",
@@ -77,7 +73,6 @@ export const rituals: readonly Ritual[] = [
   },
   {
     slug: "unhurried-gut-health",
-    number: "04",
     name: "Unhurried Gut Health",
     term: "Koshtha Shuddhi & Samagni",
     summary: "14-day Panchakarma-inspired architecture restoring the rhythm and natural intelligence of your digestive fire.",

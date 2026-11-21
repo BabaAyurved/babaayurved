@@ -12,24 +12,53 @@ import { rituals } from "@/content/rituals";
 export const metadata: Metadata = {
   title: "Daily Rituals",
   description:
-    "Three classical Ayurvedic practices — the Morning, the Evening, and the Rasayana — reframed as collections you can actually live by.",
+    "Three classical Ayurvedic practices (the Morning, the Evening, and the Rasayana) reframed as collections you can actually live by.",
 };
 
 export default function RitualsIndexPage() {
   return (
-    <Section spacing="none" className="py-14 md:py-24">
-      <Container className="flex flex-col gap-12">
-        <div className="flex flex-col gap-3 max-w-2xl">
-          <Eyebrow>The Science of Daily Living</Eyebrow>
-          <Heading as="h1" size="display">
-            Daily Rituals
-          </Heading>
-          <Text className="max-w-measure">
-            Ayurveda was never a reactive shelf of pills. In the classical texts of{" "}
-            <em>Charaka</em> and <em>Sushruta</em>, health is the cumulative byproduct of an
-            ordered day. These are the collections we are building around that idea.
-          </Text>
-        </div>
+    <Section spacing="none" className="pt-8 pb-16 md:pt-12 md:pb-24">
+      <Container className="flex flex-col gap-10 md:gap-12">
+        {/* Editorial masthead: title holds the left field, the copy sits in a
+            second column so neither side is left stranded on wide screens. */}
+        <header className="flex flex-col gap-8">
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-start">
+            <div className="flex flex-col gap-4 lg:col-span-6 xl:col-span-5">
+              <Eyebrow>The Art of Everyday Wellness</Eyebrow>
+              <Heading as="h1" size="display" className="max-w-[14ch]">
+                Make Ayurveda a Part of Your Everyday.
+              </Heading>
+            </div>
+
+            <div className="flex flex-col gap-4 lg:col-span-6 lg:border-l lg:border-line lg:pl-10 xl:col-span-6 xl:col-start-7">
+              <Text className="max-w-measure text-ink sm:text-step">
+                Ayurveda is not just something we turn to when we don&rsquo;t feel our best. It is a
+                way of living that encourages us to care for ourselves every day.
+              </Text>
+              <Text muted className="max-w-measure">
+                From the food we eat to the routines we follow, small everyday choices can make a
+                difference to how we feel. Inspired by the wisdom of classical Ayurvedic texts, we
+                are bringing together collections that make it easier to bring these traditional
+                practices into modern life.
+              </Text>
+              <Text muted className="max-w-measure">
+                Because taking care of yourself should not be an occasional effort. It should be a
+                part of your everyday routine.
+              </Text>
+            </div>
+          </div>
+
+          {/* Index rule: turns the gap above the grid into a deliberate divider. */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
+            <Eyebrow as="span">{rituals.length} Collections</Eyebrow>
+            <span aria-hidden="true" className="text-tone-muted">
+              &middot;
+            </span>
+            <span className="font-serif text-sm text-tone-muted">
+              {rituals.map((ritual) => ritual.name).join("  ·  ")}
+            </span>
+          </div>
+        </header>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {rituals.map((ritual) => {
@@ -52,7 +81,7 @@ export default function RitualsIndexPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <span className="font-sans text-[12px] font-semibold uppercase tracking-label text-indigo">
-                    {ritual.number} &middot; {ritual.term}
+                    {ritual.term}
                   </span>
                   <h2 className="mt-0.5 font-serif text-lg font-medium text-ink group-hover:text-indigo">
                     {ritual.name}

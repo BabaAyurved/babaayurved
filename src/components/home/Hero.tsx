@@ -26,39 +26,39 @@ type CarouselSlide = {
 
 const slides: readonly CarouselSlide[] = [
   {
-    id: "multi-product",
-    src: "/brand/hero-baba-multi-product.jpg",
-    srcMobile: "/brand/hero-baba-multi-product-vertical.jpg",
-    alt: "Baba Ayurveda full classical formulary range with amber bottle, canister, and formulation box",
-    caption: "Full Classical Lineup · 174 SKUs",
+    id: "hair-oil-white",
+    src: "/brand/lifestyle/hero-hair-oil-white-desktop.jpg",
+    srcMobile: "/brand/lifestyle/hero-hair-oil-white-mobile.jpg",
+    alt: "A white Baba Ayurveda hair oil bottle with a gold cap, surrounded by hibiscus flowers, amla and bhringraj leaves on linen.",
+    caption: "Rooted in Tradition",
   },
   {
-    id: "triphala-jar",
-    src: "/brand/hero-baba-triphala-horizontal.jpg",
-    srcMobile: "/brand/hero-baba-triphala-horizontal-vertical.jpg",
-    alt: "Baba Ayurveda Triphala 60 capsules amber jar on dark slate with moody smoke",
-    caption: "Triphala 60 Capsules · Digestive Balance",
+    id: "face-serum",
+    src: "/brand/lifestyle/hero-face-serum-desktop.jpg",
+    srcMobile: "/brand/lifestyle/hero-face-serum-mobile.jpg",
+    alt: "A Baba Ayurveda face serum in a frosted glass dropper bottle with a wooden cap, resting on a stone ledge among fresh green leaves.",
+    caption: "Made with Care",
   },
   {
-    id: "triphala-tin",
-    src: "/brand/hero-baba-triphala-tin.jpg",
-    srcMobile: "/brand/hero-baba-triphala-tin-vertical.jpg",
-    alt: "Baba Ayurveda Triphala 200g herbal tin canister with gold brushed lid",
-    caption: "Triphala Churna 200g · Pure Micro-Milled Powder",
+    id: "hair-oil-sage",
+    src: "/brand/lifestyle/hero-hair-oil-sage-desktop.jpg",
+    srcMobile: "/brand/lifestyle/hero-hair-oil-sage-mobile.jpg",
+    alt: "A sage-green velvet Baba Ayurveda hair oil bottle with a gold cap, among hibiscus flowers, amla and bhringraj leaves.",
+    caption: "Guided by Nature",
   },
   {
-    id: "taila-dropper",
-    src: "/brand/hero-baba-taila-dropper.jpg",
-    srcMobile: "/brand/hero-baba-taila-dropper-vertical.jpg",
-    alt: "Baba Ayurveda medicated taila herbal dropper bottle on dark slate with smoke",
-    caption: "Medicated Taila Dropper · 16-Paka Boils",
+    id: "hair-oil-green",
+    src: "/brand/lifestyle/hero-hair-oil-green-desktop.jpg",
+    srcMobile: "/brand/lifestyle/hero-hair-oil-green-mobile.jpg",
+    alt: "A deep green velvet Baba Ayurveda hair oil bottle with a gold cap, among hibiscus, amla and fresh leaves.",
+    caption: "Crafted in Gwalior",
   },
   {
-    id: "carton-pouch",
-    src: "/brand/hero-baba-carton-pouch.jpg",
-    srcMobile: "/brand/hero-baba-carton-pouch-vertical.jpg",
-    alt: "Baba Ayurveda eco-kraft formulation carton and pouch on dark slate",
-    caption: "Formulation Carton & Pouch · Eco-Kraft Line",
+    id: "hair-oil-cream",
+    src: "/brand/lifestyle/hero-hair-oil-cream-desktop.jpg",
+    srcMobile: "/brand/lifestyle/hero-hair-oil-cream-mobile.jpg",
+    alt: "A cream velvet Baba Ayurveda hair oil bottle with a sage-green label and gold cap, among hibiscus flowers and amla.",
+    caption: "A Family Legacy",
   },
 ] as const;
 
@@ -195,7 +195,7 @@ export function Hero() {
       {/* SHARED TOP NAVBAR (Responsive for Mobile & Desktop)      */}
       {/* ======================================================== */}
       <header className="relative z-30 w-full px-4 py-4 md:px-12 md:py-6">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between">
           {/* Authentic Original Brand Logo */}
           <Link 
             href="/" 
@@ -210,6 +210,14 @@ export function Hero() {
               priority
               alt="Baba Ayurved Pharmacy"
             />
+          </Link>
+
+          {/* About Us: centred in the bar on mobile only (the pill nav covers lg+). Plain tracked caps. */}
+          <Link
+            href="/about"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap py-2 pl-[0.28em] font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-white/75 transition-colors hover:text-white md:hidden"
+          >
+            About Us
           </Link>
 
           {/* Center Floating Pill Menu (Desktop only) */}
@@ -304,7 +312,7 @@ export function Hero() {
             <Link
               href="/account"
               style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
-              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md"
+              className="hidden h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md md:flex"
               aria-label="Account profile"
             >
               <User className="h-4 w-4" />
@@ -361,9 +369,6 @@ export function Hero() {
       {/* MOBILE VIEW (< md): Dedicated Uncropped Carousel Stage    */}
       {/* ======================================================== */}
       <div className="relative z-20 flex md:hidden flex-col justify-between pb-6 pt-1 gap-4 flex-1">
-        {/* Kept for SEO/accessibility structure; the visible headline moved off mobile per design */}
-        <h1 className="sr-only">Precision Compounds. Absolute Integrity.</h1>
-
         {/* Full-Bleed Carousel Stage: edge-to-edge, fills the remaining space */}
         <div
           className="relative w-full flex-1 min-h-0 overflow-hidden bg-[#12161E] shadow-2xl select-none"
@@ -389,7 +394,7 @@ export function Hero() {
                   fill
                   priority
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                 />
                 {/* Subtle vignette for overlay readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
@@ -397,21 +402,16 @@ export function Hero() {
             );
           })}
 
-          {/* Top Bar inside Stage: Counter & Swipe Pill */}
-          <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-            <span className="rounded-full bg-black/60 backdrop-blur-md border border-white/15 px-2.5 py-0.5 font-sans text-[13px] font-bold text-white tracking-wider">
-              0{currentIndex + 1} <span className="text-white/64">/ 0{slides.length}</span>
-            </span>
-            <span className="rounded-full bg-black/50 backdrop-blur-md border border-white/10 px-2.5 py-0.5 font-sans text-[12px] text-white/90 font-medium tracking-wide">
-              Swipe to explore
-            </span>
-          </div>
-
           {/* Bottom Bar inside Stage: Caption & Controls */}
-          <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col gap-1.5">
-            <p className="font-sans text-xs font-semibold text-white drop-shadow-md truncate">
-              {slides[currentIndex].caption}
-            </p>
+          <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col gap-3">
+            <h1
+              style={{ color: "#FFFFFF" }}
+              className="pointer-events-none font-sans text-[1.6rem] sm:text-3xl font-extrabold uppercase tracking-tight leading-[1.08] [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]"
+            >
+              Rooted in Tradition. <br />
+              Made with Care. <br />
+              Guided by Nature.
+            </h1>
 
             <div className="flex items-center justify-between">
               {/* Progress Indicators */}
@@ -465,7 +465,7 @@ export function Hero() {
             style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
             className="w-full flex items-center justify-center gap-2.5 rounded-full py-3.5 font-sans text-xs font-bold uppercase tracking-wider shadow-2xl transition-all active:scale-[0.98] cursor-pointer"
           >
-            <span>ACCESS THE COLLECTION</span>
+            <span>EXPLORE OUR COLLECTION</span>
             <ShoppingBag className="h-4 w-4" />
           </button>
         </div>
@@ -484,11 +484,11 @@ export function Hero() {
               {/* Monumental All-Caps Pure White Headline */}
               <h1 
                 style={{ color: "#FFFFFF" }}
-                className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-extrabold uppercase tracking-tight leading-[1.03]"
+                className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.9rem] font-extrabold uppercase tracking-tight leading-[1.05]"
               >
-                PRECISION <br />
-                COMPOUNDS. <br />
-                <span style={{ color: "#FFFFFF" }}>ABSOLUTE INTEGRITY</span>
+                ROOTED IN TRADITION. <br />
+                MADE WITH CARE. <br />
+                <span style={{ color: "#FFFFFF" }}>GUIDED BY NATURE.</span>
               </h1>
 
               {/* High-Contrast Pure White Pill Button */}
@@ -499,7 +499,7 @@ export function Hero() {
                   style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
                   className="group flex items-center gap-3 rounded-full px-8 py-4 font-sans text-xs md:text-sm font-bold uppercase tracking-wider shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
-                  <span>ACCESS THE COLLECTION</span>
+                  <span>EXPLORE OUR COLLECTION</span>
                   <ShoppingBag className="h-4 w-4 transition-transform group-hover:scale-110" />
                 </button>
               </div>
@@ -509,7 +509,14 @@ export function Hero() {
                 style={{ color: "rgba(255, 255, 255, 0.85)" }}
                 className="mt-7 max-w-xl font-sans text-xs sm:text-sm md:text-base leading-relaxed font-normal"
               >
-                Engineered from classical Sanskrit pharmacopeias and 150+ years of uninterrupted Ayurvedic lineage. BABA AYURVED delivers ultra-pure, systematically verified formulations designed to establish a new baseline in botanical precision and therapeutic reliability.
+                For over 150 years, Ayurveda has been a part of our family&rsquo;s journey. Inspired by classical Ayurvedic wisdom and the knowledge passed down through generations, we bring you carefully crafted formulations made with a deep respect for nature and tradition.
+              </p>
+
+              <p
+                style={{ color: "rgba(255, 255, 255, 0.85)" }}
+                className="mt-4 max-w-xl font-sans text-xs sm:text-sm md:text-base leading-relaxed font-normal"
+              >
+                Every ingredient is thoughtfully chosen, and every formulation is prepared with care, purity and consistency. Because we believe that good health begins with trust in what you consume.
               </p>
             </div>
 
@@ -595,13 +602,6 @@ export function Hero() {
 
       </div>
 
-      {/* Soft handoff into the next (cream) section — fades the hero's dark
-          base up into the warm cream tone, so the cut from dark to light
-          scrolls in gently instead of hitting a hard edge. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 md:h-36 bg-gradient-to-b from-transparent to-[#F4ECE1]"
-      />
     </section>
   );
 }

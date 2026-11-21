@@ -16,7 +16,7 @@ export function FooterNewsletterForm() {
   if (status === "submitted") {
     return (
       <p className="font-sans text-sm text-brand-sand" role="status">
-        Thank you — you&apos;re on the list for seasonal ritual notes.
+        Thank you, you&apos;re on the list for seasonal ritual notes.
       </p>
     );
   }

@@ -76,7 +76,7 @@ export function Discover() {
                     />
                     <div className="flex flex-col">
                       <span className="font-sans text-[13px] font-semibold uppercase tracking-label text-indigo">
-                        {ritual.term} &middot; {ritual.number}
+                        {ritual.term}
                       </span>
                       <span className="font-serif text-lg font-medium text-ink group-hover:text-indigo">
                         {ritual.name}

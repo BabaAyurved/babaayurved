@@ -149,7 +149,7 @@ export default function PersonalInformationPage() {
           onBlur={() => setConfirmingClear(false)}
           className="px-1 text-center font-sans text-xs font-semibold text-red-700/90"
         >
-          {confirmingClear ? "Tap again to confirm — clears all saved data" : "Clear saved data on this device"}
+          {confirmingClear ? "Tap again to confirm: clears all saved data" : "Clear saved data on this device"}
         </button>
       </div>
 
@@ -162,7 +162,7 @@ export default function PersonalInformationPage() {
           <div>
             <h2 className="font-serif text-lg font-bold text-brand-primary">Personal Information</h2>
             <p className="font-sans text-xs text-brand-primary/72">
-              Saved on this device — sign-in &amp; cloud sync are launching soon.
+              Saved on this device. Sign-in &amp; cloud sync are launching soon.
             </p>
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function PersonalInformationPage() {
             onBlur={() => setConfirmingClear(false)}
             className="font-sans text-xs font-semibold text-red-700/90 hover:text-red-700 hover:underline"
           >
-            {confirmingClear ? "Tap again to confirm — this clears cart, orders, wishlist & addresses" : "Clear saved data on this device"}
+            {confirmingClear ? "Tap again to confirm: this clears cart, orders, wishlist & addresses" : "Clear saved data on this device"}
           </button>
         </div>
       </div>

@@ -11,7 +11,7 @@ const botanicalCarouselItems: CarouselItem[] = [
   {
     tag: "हरिद्रा · #CurcumaLonga",
     titleLine1: "GOLDEN HARIDRA",
-    titleLine2: "– CENTRAL TERROIR",
+    titleLine2: "CENTRAL TERROIR",
     desc: "Terrain: Red loamy central soils · Harvest: Late winter curing. Rich in natural essential aromatics and deep golden curcuminoids.",
     img: "/brand/products/haridra-product-card.jpg",
     ctaText: "Explore Herb",
@@ -20,7 +20,7 @@ const botanicalCarouselItems: CarouselItem[] = [
   {
     tag: "आमलकी · #TriphalaRasayana",
     titleLine1: "WILD AMALAKI",
-    titleLine2: "– VINDHYAN FOREST",
+    titleLine2: "VINDHYAN FOREST",
     desc: "Terrain: Vindhyan deciduous forest · Harvest: Autumn. Wild-gathered when berries reach full maturity and peak sour-astringent ascorbic potency.",
     img: "/brand/products/amalaki-product-card.jpg",
     ctaText: "Explore Herb",
@@ -29,7 +29,7 @@ const botanicalCarouselItems: CarouselItem[] = [
   {
     tag: "अश्वगन्धा · #AdaptogenRoot",
     titleLine1: "ASHWAGANDHA",
-    titleLine2: "– VINDHYA PLATEAU",
+    titleLine2: "VINDHYA PLATEAU",
     desc: "Terrain: Semi-arid plateau plains · Harvest: Post-monsoon. Sun-dried roots milled without artificial heat to protect natural withanolides.",
     img: "/brand/products/ashwagandha-product-card.jpg",
     ctaText: "Explore Herb",
@@ -38,7 +38,7 @@ const botanicalCarouselItems: CarouselItem[] = [
   {
     tag: "ब्राह्मी · #MedhyaRasayana",
     titleLine1: "WATER HYSSOP",
-    titleLine2: "– BRAHMI MEDHYA",
+    titleLine2: "BRAHMI MEDHYA",
     desc: "Terrain: Clean freshwater margins · Harvest: Spring flushes. Delicate whole-plant processing celebrating classical sensory clarity.",
     img: "/brand/products/brahmi-product-card.jpg",
     ctaText: "Explore Herb",
@@ -47,8 +47,8 @@ const botanicalCarouselItems: CarouselItem[] = [
   {
     tag: "शिलाजीत · #GoldGradeResin",
     titleLine1: "HIMALAYAN SHILAJIT",
-    titleLine2: "– PURIFIED RESIN",
-    desc: "Terrain: High-altitude rock exudate · Harvest: Summer solar cure. Pure gold-grade purified resin with 75%+ fulvic acid content, batch certified.",
+    titleLine2: "PURIFIED RESIN",
+    desc: "Terrain: High-altitude rock exudate · Harvest: Summer solar cure. Pure gold-grade purified resin with 75%+ fulvic acid content.",
     img: "/brand/products/shilajit-product-card.jpg",
     ctaText: "Explore Herb",
     ctaUrl: "#",
@@ -76,15 +76,18 @@ export function Provenance() {
 
           <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-7">
             <Reveal className="flex flex-col gap-4">
-              <Eyebrow>Botanical Provenance</Eyebrow>
+              <Eyebrow>Botanical Origins</Eyebrow>
               <Heading as="h2" size="statement" id="provenance-heading">
-                Where an herb grows changes the herb.
+                Good Herbs Begin with Knowing Where They Grow.
               </Heading>
-              <Text className="max-w-[38ch] text-base leading-relaxed text-ink sm:text-lg">
-                Soil and season change an herb&rsquo;s potency — so for five generations, we&rsquo;ve sourced ours directly from trusted wild-crafters and farmers across Madhya Pradesh.
+              <Text className="max-w-[42ch] text-base leading-relaxed text-ink sm:text-lg">
+                Not all herbs are the same. The soil they grow in, the season they are harvested in and the care they receive along the way all matter.
               </Text>
-              <Text className="hidden max-w-[42ch] text-sm text-tone-muted sm:block sm:text-base">
-                Selected by soil, rainfall, and harvest window — never wholesale commodity trade.
+              <Text className="max-w-[46ch] text-sm text-tone-muted sm:text-base">
+                For generations, our family has built relationships with trusted farmers and forest gatherers across Madhya Pradesh to source the herbs we use in our formulations.
+              </Text>
+              <Text className="max-w-[46ch] text-sm text-tone-muted sm:text-base">
+                We take the time to understand where our herbs come from and when they are best harvested. Because we believe that making good Ayurvedic formulations begins long before the herbs reach us.
               </Text>
             </Reveal>
           </div>
