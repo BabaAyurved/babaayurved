@@ -40,9 +40,15 @@ export function ClosingMoment() {
           <Heading as="h2" size="statement" id="closing-heading">
             Begin wherever the day finds you.
           </Heading>
-          <Button href="/#rituals" tone="reversed" size="lg">
-            Explore the three rituals
-          </Button>
+          {/* The page used to end by scrolling back up to Rituals. It now ends on the way into the shop. */}
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <Button href="/shop#catalog-grid" tone="reversed" size="lg">
+              Shop the collection
+            </Button>
+            <Button href="/rituals" tone="reversed" variant="secondary" size="lg">
+              Explore the three rituals
+            </Button>
+          </div>
         </Reveal>
       </Container>
     </Section>

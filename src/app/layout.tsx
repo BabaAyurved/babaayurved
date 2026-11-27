@@ -30,7 +30,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fontVariables} overflow-x-hidden max-w-full`}>
+    // overflow-x-clip, not -hidden: `hidden` turns <html> and <body> into scroll containers, and a
+    // `position: sticky` header inside them then sticks to a box that never scrolls, so it scrolled away.
+    // `clip` still stops sideways overflow (globals.css already asks for it) without that side effect.
+    <html lang="en" className={`${fontVariables} overflow-x-clip max-w-full`}>
       {/*
         suppressHydrationWarning on <body> only: some browser extensions (e.g.
         Bitdefender's anti-tracker) inject attributes like bis_skin_checked into
@@ -38,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         mismatch warning that React explicitly documents as unfixable from app
         code. This does not hide real hydration bugs in children.
       */}
-      <body className="flex min-h-dvh flex-col overflow-x-hidden max-w-full" suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col overflow-x-clip max-w-full" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-gutter focus:top-3 focus:z-50 focus:rounded-sm focus:bg-indigo focus:px-4 focus:py-2 focus:font-sans focus:text-ui focus:text-paper"

@@ -16,7 +16,8 @@ export function GutKitHeroBanner() {
   const slot = imageSlots.packagingBoxes;
 
   return (
-    <section className="bg-[#FAF6F0] py-14 sm:py-18 md:py-20 border-t border-b border-[#DFCDB7]">
+    // No borders of its own: it now sits between the shelf and Rituals, which already draw the lines above and below it.
+    <section className="bg-[#FAF6F0] py-14 sm:py-18 md:py-20">
       <Container width="wide">
         <div className="overflow-hidden rounded-3xl border border-[#DFCDB7] bg-white shadow-sm lg:grid lg:grid-cols-2 lg:items-stretch">
           {/* Real product shot, not a decorative card */}

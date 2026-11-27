@@ -14,6 +14,8 @@ import {
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { SiteMenu } from "@/components/layout/SiteMenu";
+import { collectionLinks } from "@/components/layout/nav-data";
 
 type CarouselSlide = {
   id: string;
@@ -254,38 +256,17 @@ export function Hero() {
                   className="absolute left-0 top-full mt-2 w-52 rounded-2xl border p-2 backdrop-blur-2xl shadow-2xl z-40"
                   onMouseLeave={() => setIsCollectionOpen(false)}
                 >
-                  <Link
-                    href="/shop"
-                    onClick={() => setIsCollectionOpen(false)}
-                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                    className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                  >
-                    All Classical Formulations
-                  </Link>
-                  <Link
-                    href="/shop"
-                    onClick={() => setIsCollectionOpen(false)}
-                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                    className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                  >
-                    Single Herbs (Churna)
-                  </Link>
-                  <Link
-                    href="/shop"
-                    onClick={() => setIsCollectionOpen(false)}
-                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                    className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                  >
-                    Medicated Oils (Taila)
-                  </Link>
-                  <Link
-                    href="/shop"
-                    onClick={() => setIsCollectionOpen(false)}
-                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                    className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                  >
-                    Avaleh &amp; Rasayana
-                  </Link>
+                  {collectionLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsCollectionOpen(false)}
+                      style={{ color: "rgba(255, 255, 255, 0.85)" }}
+                      className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
@@ -296,6 +277,14 @@ export function Hero() {
               className="rounded-full px-4 py-2 font-sans text-xs font-semibold hover:text-white hover:bg-white/10 transition-colors"
             >
               Rituals
+            </Link>
+
+            <Link
+              href="/about"
+              style={{ color: "rgba(255, 255, 255, 0.85)" }}
+              className="rounded-full px-4 py-2 font-sans text-xs font-semibold hover:text-white hover:bg-white/10 transition-colors"
+            >
+              About Us
             </Link>
 
             <Link
@@ -361,6 +350,9 @@ export function Hero() {
                 </span>
               )}
             </button>
+
+            {/* Phones and tablets: the pill menu above only shows from lg up */}
+            <SiteMenu />
           </div>
         </div>
       </header>

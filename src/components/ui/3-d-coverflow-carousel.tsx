@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import Link from "next/link";
 
 // Inline Icons (Zero external dependencies)
 const ChevronLeftIcon = () => (
@@ -30,6 +31,9 @@ export interface CarouselItem {
   ctaText?: string;
   ctaUrl?: string;
 }
+
+/** A card shows its button only when it has somewhere real to go; a bare "#" used to render a dead button. */
+const hasDestination = (item: CarouselItem) => Boolean(item.ctaUrl) && item.ctaUrl !== "#";
 
 export interface CoverFlowCarouselProps {
   items?: CarouselItem[];
@@ -390,7 +394,8 @@ export function CoverFlowCarousel({
                       </p>
                     )}
 
-                    <a
+                    {(hasDestination(item) || onCtaClick) && (
+                    <Link
                       href={item.ctaUrl || "#"}
                       onClick={(e) => {
                         if (onCtaClick) {
@@ -419,7 +424,8 @@ export function CoverFlowCarousel({
                     >
                       <span>{item.ctaText || "View Menu"}</span>
                       <ArrowRightIcon />
-                    </a>
+                    </Link>
+                    )}
                   </div>
                 </div>
               </div>

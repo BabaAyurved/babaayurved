@@ -13,9 +13,8 @@ const botanicalCarouselItems: CarouselItem[] = [
     titleLine1: "GOLDEN HARIDRA",
     titleLine2: "CENTRAL TERROIR",
     desc: "Terrain: Red loamy central soils · Harvest: Late winter curing. Rich in natural essential aromatics and deep golden curcuminoids.",
+    // No button: turmeric is not in the catalogue yet, so there is nothing to open.
     img: "/brand/products/haridra-product-card.jpg",
-    ctaText: "Explore Herb",
-    ctaUrl: "#",
   },
   {
     tag: "आमलकी · #TriphalaRasayana",
@@ -24,7 +23,7 @@ const botanicalCarouselItems: CarouselItem[] = [
     desc: "Terrain: Vindhyan deciduous forest · Harvest: Autumn. Wild-gathered when berries reach full maturity and peak sour-astringent ascorbic potency.",
     img: "/brand/products/amalaki-product-card.jpg",
     ctaText: "Explore Herb",
-    ctaUrl: "#",
+    ctaUrl: "/shop?category=single-herbs#catalog-grid",
   },
   {
     tag: "अश्वगन्धा · #AdaptogenRoot",
@@ -33,7 +32,7 @@ const botanicalCarouselItems: CarouselItem[] = [
     desc: "Terrain: Semi-arid plateau plains · Harvest: Post-monsoon. Sun-dried roots milled without artificial heat to protect natural withanolides.",
     img: "/brand/products/ashwagandha-product-card.jpg",
     ctaText: "Explore Herb",
-    ctaUrl: "#",
+    ctaUrl: "/shop?category=single-herbs#catalog-grid",
   },
   {
     tag: "ब्राह्मी · #MedhyaRasayana",
@@ -42,7 +41,7 @@ const botanicalCarouselItems: CarouselItem[] = [
     desc: "Terrain: Clean freshwater margins · Harvest: Spring flushes. Delicate whole-plant processing celebrating classical sensory clarity.",
     img: "/brand/products/brahmi-product-card.jpg",
     ctaText: "Explore Herb",
-    ctaUrl: "#",
+    ctaUrl: "/shop?category=single-herbs#catalog-grid",
   },
   {
     tag: "शिलाजीत · #GoldGradeResin",
@@ -51,7 +50,7 @@ const botanicalCarouselItems: CarouselItem[] = [
     desc: "Terrain: High-altitude rock exudate · Harvest: Summer solar cure. Pure gold-grade purified resin with 75%+ fulvic acid content.",
     img: "/brand/products/shilajit-product-card.jpg",
     ctaText: "Explore Herb",
-    ctaUrl: "#",
+    ctaUrl: "/shop?category=pak-avaleh#catalog-grid",
   },
 ];
 

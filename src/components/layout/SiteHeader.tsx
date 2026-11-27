@@ -1,36 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, ShoppingBag, Heart, ChevronDown, Menu, X } from "lucide-react";
+import { User, ShoppingBag, Heart, ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { SiteMenu } from "@/components/layout/SiteMenu";
+import { collectionLinks } from "@/components/layout/nav-data";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
+
+/** How far the homepage must scroll before the hero's own bar is gone and this header takes over. */
+const HOME_REVEAL_AFTER_PX = 100;
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
 
 /**
  * Global SiteHeader matching the sleek dark floating glassmorphic navbar UI/UX
  * (Reversed BrandLogo, floating pill navigation, circular user & cart buttons).
+ *
+ * On every page except the homepage it is a sticky bar. On the homepage the hero hosts the
+ * same navbar over its image, so this header stays out of sight until the visitor scrolls
+ * past that bar, then slides in and stays: the menu and cart are reachable for the whole page.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const { totalCount, openCart } = useCart();
   const { totalCount: wishlistCount } = useWishlist();
   const [isCollectionOpen, setIsCollectionOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // On the homepage, Hero.tsx already seamlessly hosts this exact navbar in its dark canvas
-  if (pathname === "/") {
-    return null;
-  }
+  const isHome = pathname === "/";
+  const scrolledPastHeroBar = useSyncExternalStore(
+    subscribeToScroll,
+    () => window.scrollY > HOME_REVEAL_AFTER_PX,
+    () => false,
+  );
+  const hidden = isHome && !scrolledPastHeroBar;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0A0D11]/95 px-6 py-4 md:px-12 backdrop-blur-xl text-white shadow-2xl">
+    <header
+      // `inert` keeps the off-screen copy out of the tab order while the hero's own bar is showing.
+      inert={hidden}
+      className={cn(
+        "z-50 w-full border-b border-white/10 bg-[#0A0D11]/95 px-6 py-4 md:px-12 backdrop-blur-xl text-white shadow-2xl",
+        isHome
+          ? "fixed inset-x-0 top-0 transition-[transform,opacity] duration-300 ease-out"
+          : "sticky top-0",
+        hidden && "pointer-events-none -translate-y-full opacity-0",
+      )}
+    >
       <div className="relative mx-auto flex max-w-7xl items-center justify-between">
         {/* Brand Wordmark & Authentic Logo (Top-Left) */}
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           aria-label={`${site.name}, home`}
           className="flex items-center hover:opacity-85 transition-opacity"
         >
@@ -54,11 +81,11 @@ export function SiteHeader() {
         </Link>
 
         {/* Center Floating Pill Menu */}
-        <nav 
+        <nav
           aria-label="Site navigation"
-          style={{ 
-            backgroundColor: "rgba(255, 255, 255, 0.06)", 
-            borderColor: "rgba(255, 255, 255, 0.12)" 
+          style={{
+            backgroundColor: "rgba(255, 255, 255, 0.06)",
+            borderColor: "rgba(255, 255, 255, 0.12)"
           }}
           className="hidden lg:flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-xl shadow-2xl"
         >
@@ -81,43 +108,22 @@ export function SiteHeader() {
             </button>
 
             {isCollectionOpen && (
-              <div 
+              <div
                 style={{ backgroundColor: "rgba(18, 22, 30, 0.98)", borderColor: "rgba(255, 255, 255, 0.15)" }}
                 className="absolute left-0 top-full mt-2 w-52 rounded-2xl border p-2 backdrop-blur-2xl shadow-2xl z-40"
                 onMouseLeave={() => setIsCollectionOpen(false)}
               >
-                <Link
-                  href="/shop"
-                  onClick={() => setIsCollectionOpen(false)}
-                  style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                  className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                >
-                  All Classical Formulations
-                </Link>
-                <Link
-                  href="/shop"
-                  onClick={() => setIsCollectionOpen(false)}
-                  style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                  className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                >
-                  Single Herbs (Churna)
-                </Link>
-                <Link
-                  href="/shop"
-                  onClick={() => setIsCollectionOpen(false)}
-                  style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                  className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                >
-                  Medicated Oils (Taila)
-                </Link>
-                <Link
-                  href="/shop"
-                  onClick={() => setIsCollectionOpen(false)}
-                  style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                  className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
-                >
-                  Avaleh &amp; Rasayana
-                </Link>
+                {collectionLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsCollectionOpen(false)}
+                    style={{ color: "rgba(255, 255, 255, 0.85)" }}
+                    className="block rounded-xl px-3 py-2 font-sans text-xs hover:bg-white/10 hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
             )}
           </div>
@@ -148,7 +154,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Action Icons (Account, Wishlist & Bag) */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/account"
             style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
@@ -165,7 +171,7 @@ export function SiteHeader() {
               borderColor: "rgba(255, 255, 255, 0.2)",
               color: "#FFFFFF",
             }}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:bg-white/20 hover:scale-105 active:scale-95 shadow-md"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:bg-white/20 hover:scale-105 active:scale-95 shadow-md"
             aria-label={`Open wishlist (${wishlistCount} items)`}
           >
             <Heart className="h-4 w-4" />
@@ -202,75 +208,10 @@ export function SiteHeader() {
             )}
           </button>
 
-          {/* Tablet Menu Toggle — mobile already has the bottom dock, so this only
-              covers the md-to-lg gap where neither the pill nav nor the dock shows. */}
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white md:flex lg:hidden"
-            aria-label="Toggle navigation menu"
-          >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Phones and tablets: the pill menu above only shows from lg up. */}
+          <SiteMenu />
         </div>
       </div>
-
-      {/* Tablet Drawer Menu */}
-      {isMobileMenuOpen && (
-        <div className="mt-4 hidden border-t border-white/10 pt-4 md:block lg:hidden">
-          <div className="flex flex-col gap-2">
-            <Link
-              href="/"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Home
-            </Link>
-            <Link
-              href="/shop"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Collection
-            </Link>
-            <Link
-              href="/rituals"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Rituals
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/community"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Community
-            </Link>
-            <Link
-              href="/wishlist"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Wishlist{wishlistCount > 0 ? ` (${wishlistCount})` : ""}
-            </Link>
-            <Link
-              href="/account"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="rounded-xl px-4 py-2.5 font-sans text-sm font-semibold hover:bg-white/10 text-white"
-            >
-              Account
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

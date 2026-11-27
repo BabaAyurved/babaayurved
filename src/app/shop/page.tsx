@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { CatalogHero } from "@/components/shop/CatalogHero";
 import { ProductCatalog } from "@/components/shop/ProductCatalog";
 import { CategoryIndex } from "@/components/shop/CategoryIndex";
@@ -25,7 +26,7 @@ export default function ShopPage() {
       <CatalogHero />
 
       {/* Modern Product Catalog Section */}
-      <section id="catalog-grid" className="scroll-mt-16 bg-brand-cream/60 py-14 md:py-24">
+      <section id="catalog-grid" className="bg-brand-cream/60 py-14 md:py-24">
         <Container className="flex flex-col gap-10 md:gap-14">
           <div className="flex flex-col gap-2">
             <Eyebrow>Pharmacy Formulary</Eyebrow>
@@ -37,7 +38,10 @@ export default function ShopPage() {
             </p>
           </div>
 
-          <ProductCatalog />
+          {/* ProductCatalog reads ?category= via useSearchParams, which needs a Suspense boundary. */}
+          <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+            <ProductCatalog />
+          </Suspense>
         </Container>
       </section>
 

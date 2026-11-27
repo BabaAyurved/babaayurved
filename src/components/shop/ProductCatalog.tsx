@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
 import { featuredProducts, productCategories, type Product } from "@/content/products";
 import { ModernProductCard } from "./ModernProductCard";
@@ -9,10 +10,37 @@ import { Button } from "@/components/ui/Button";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
 
+/** `?category=` lets the header menu, the homepage shelf and the herb cards open the grid already filtered. */
+function categoryFromQuery(value: string | null): string {
+  return productCategories.some((c) => c.id === value) ? (value as string) : "all";
+}
+
+/**
+ * Reads `useSearchParams`, so every page that renders it must wrap it in <Suspense>
+ * (a static route fails to build otherwise).
+ */
 export function ProductCatalog() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const searchParams = useSearchParams();
+  const requestedCategory = categoryFromQuery(searchParams.get("category"));
+  const [activeCategory, setActiveCategory] = useState<string>(requestedCategory);
+  // Follow the address bar when it changes while this page is already open (for example the header's
+  // Collection menu used on /shop itself). Adjusting state during render avoids an effect.
+  const [followedCategory, setFollowedCategory] = useState(requestedCategory);
+  if (requestedCategory !== followedCategory) {
+    setFollowedCategory(requestedCategory);
+    setActiveCategory(requestedCategory);
+  }
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Keeps the address bar in step with the chosen pill, so a copied link reopens the same view and a
+  // menu entry for the category already showing is not mistaken for "no change". Native history calls
+  // are integrated with useSearchParams by Next, and cost no server round trip.
+  const chooseCategory = (id: string) => {
+    setActiveCategory(id);
+    const path = window.location.pathname;
+    window.history.replaceState(null, "", id === "all" ? path : `${path}?category=${id}`);
+  };
 
   // Filter products based on active category / tag
   const filteredProducts = useMemo(() => {
@@ -51,7 +79,7 @@ export function ProductCatalog() {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => chooseCategory(cat.id)}
                   className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 font-sans text-xs font-semibold tracking-wider transition-all duration-200 focus-visible:outline-brand-primary ${
                     isActive
                       ? "bg-brand-primary text-brand-ivory shadow-xs"
@@ -103,7 +131,7 @@ export function ProductCatalog() {
           <button
             type="button"
             onClick={() => {
-              setActiveCategory("all");
+              chooseCategory("all");
               setSortBy("featured");
             }}
             className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-brand-leaf-green hover:underline cursor-pointer"
@@ -125,7 +153,7 @@ export function ProductCatalog() {
           </p>
           <button
             type="button"
-            onClick={() => setActiveCategory("all")}
+            onClick={() => chooseCategory("all")}
             className="mt-4 rounded-xl bg-brand-primary px-4 py-2 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ivory"
           >
             Show All Preparations

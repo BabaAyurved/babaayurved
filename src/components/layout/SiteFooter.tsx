@@ -50,13 +50,13 @@ export function SiteFooter() {
               {rituals.map((ritual) => (
                 <li key={ritual.slug}>
                   <Link href={`/rituals/${ritual.slug}`} className={linkClass}>
-                    {ritual.name} &middot; <span className="text-[13px] text-brand-sand">{ritual.term}</span>
+                    {ritual.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/#rituals" className={linkClass}>
-                  The Three Chapters Overview
+                <Link href="/rituals" className={linkClass}>
+                  All Rituals
                 </Link>
               </li>
             </ul>
@@ -124,7 +124,7 @@ export function SiteFooter() {
         {/* Bottom Bar */}
         <Container className="mt-14 flex flex-col gap-4 border-t border-solid border-brand-sand/20 pt-8 text-xs text-brand-ivory/93 md:flex-row md:items-center md:justify-between">
           <p>
-            &copy; 2026 {site.name} &middot; Phoolchand Aushdhalaya lineage since 1870s &middot; Pharmacy founded {site.foundedYear}
+            &copy; 2026 {site.name} &middot; Phoolchand Aushdhalaya lineage since 1860s &middot; Pharmacy founded {site.foundedYear}
           </p>
           <div className="flex flex-wrap gap-4 text-[13px]">
             <span>Madhya Pradesh, India</span>
