@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, LazyMotion, animate, domMax, useMotionValue, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -91,7 +91,7 @@ function PackButton({ item, compact, onOpen }: { item: ShelfItem; compact: boole
       transition={SPRING}
       className={cn(
         "relative w-full cursor-pointer rounded-xl outline-none transition-[translate] duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#3E240C]",
-        compact ? "max-w-[120px]" : "max-w-[160px]",
+        compact ? "max-w-[112px]" : "max-w-[160px]",
         THUMB_ASPECT[item.kind],
       )}
     >
@@ -109,79 +109,53 @@ function NameTag({ item }: { item: ShelfItem }) {
   );
 }
 
-/** Where each phone row was swiped to. The grid unmounts while a product page is open, and a fresh row would start at its first pack. */
-const rowScrollMemory: number[] = [0, 0, 0];
-
 /**
  * One labelled shelf of four packs. From `sm` up it is the four-column wall. On a phone four
- * columns leave about 70px per pack and the names ran into each other, so the row becomes a
- * swipeable shelf with larger packs instead: the plank and the names scroll with the packs, and
- * the next pack peeks in from the right. Native overflow scrolling, no custom touch handlers.
+ * columns leave about 70px per pack and the names ran into each other, and a sideways swipe
+ * gave no sign that more packs were hidden, so each pack gets its own plank and large size, one
+ * per row, stacked down the page.
  */
 function ShelfRow({
   row,
   label,
-  index,
   last,
   compact,
   onOpen,
 }: {
   row: ShelfItem[];
-  label: string;
-  index: number;
+  label?: string;
   last: boolean;
   compact: boolean;
   onOpen: (id: string) => void;
 }) {
-  // Runs when the scroller mounts, before paint, so the row comes back exactly where it was left.
-  const restoreScroll = useCallback(
-    (el: HTMLDivElement | null) => {
-      if (el) el.scrollLeft = rowScrollMemory[index] ?? 0;
-    },
-    [index],
-  );
-
   return (
-    <section aria-label={label} className={cn("relative", !last && "mb-16 sm:mb-20")}>
-      <span className="mb-3 block px-3 font-sans text-[12px] font-bold uppercase tracking-[0.22em] text-[#8C5E28] sm:px-8 sm:text-[13px]">
-        {label}
-      </span>
+    <section aria-label={label ?? "Shelf"} className={cn("relative", !last && "mb-12 sm:mb-20")}>
+      {label && (
+        <span className="mb-3 block px-3 font-sans text-[12px] font-bold uppercase tracking-[0.22em] text-[#8C5E28] sm:px-8 sm:text-[13px]">
+          {label}
+        </span>
+      )}
 
       {compact ? (
-        <div className="relative -mx-4">
-          <div
-            ref={restoreScroll}
-            onScroll={(e) => {
-              rowScrollMemory[index] = e.currentTarget.scrollLeft;
-            }}
-            className="scrollbar-none snap-x snap-proximity scroll-pl-4 overflow-x-auto overscroll-x-contain px-4 pb-1"
-          >
-            <div className="min-w-max">
-              <div className="relative z-10 grid auto-cols-[36vw] grid-flow-col items-end">
-                {row.map((item) => (
-                  <div key={item.source.id} className="flex snap-start justify-center px-2">
-                    <PackButton item={item} compact onOpen={onOpen} />
-                  </div>
-                ))}
+        <>
+          <div className="relative z-10 grid grid-cols-3 items-end gap-2">
+            {row.map((item) => (
+              <div key={item.source.id} className="flex flex-col items-center">
+                <PackButton item={item} compact onOpen={onOpen} />
               </div>
-              <div className="-mt-[16px]">
-                <Plank />
-              </div>
-              <div className="mt-4 grid auto-cols-[36vw] grid-flow-col">
-                {row.map((item) => (
-                  <div key={item.source.id} className="px-1">
-                    <NameTag item={item} />
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
-          {/* hints that the row keeps going */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F4ECE1] to-transparent"
-          />
-        </div>
+          <div className="-mt-[16px]">
+            <Plank />
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            {row.map((item) => (
+              <div key={item.source.id}>
+                <NameTag item={item} />
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <div className="relative z-10 grid grid-cols-4 items-end gap-3 px-3 sm:gap-8 sm:px-8">
@@ -218,7 +192,10 @@ export function ProductShelf() {
     setOpenId(null);
     window.setTimeout(() => addToCart(item.source, qty), 60);
   };
-  const rows = [shelfItems.slice(0, 4), shelfItems.slice(4, 8), shelfItems.slice(8, 12)];
+  // Wide screens: three labelled shelves of four. Phones: four unlabelled shelves of three, so the wall stays short.
+  const rows = isPhone
+    ? [shelfItems.slice(0, 3), shelfItems.slice(3, 6), shelfItems.slice(6, 9), shelfItems.slice(9, 12)]
+    : [shelfItems.slice(0, 4), shelfItems.slice(4, 8), shelfItems.slice(8, 12)];
   const open = shelfItems.find((item) => item.source.id === openId) ?? null;
 
   // The product page renders in-flow (not a fixed overlay) so the site header, bottom
@@ -283,8 +260,7 @@ export function ProductShelf() {
                   <Reveal key={r} delay={r * 0.08}>
                     <ShelfRow
                       row={row}
-                      label={shelfLabels[r]}
-                      index={r}
+                      label={isPhone ? undefined : shelfLabels[r]}
                       last={r === rows.length - 1}
                       compact={isPhone}
                       onOpen={setOpenId}
