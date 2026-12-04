@@ -1,84 +1,52 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { imageSlots } from "@/content/assets";
-import { ArrowRight } from "lucide-react";
 
-const phases = [
-  { days: "Days 1–3", name: "Colon Clear", formula: "Avipattikar + Ezee Churna" },
-  { days: "Days 4–10", name: "Liver Reset", formula: "Bhoomi Amla + Yashtimadhu" },
-  { days: "Days 11–14+", name: "Daily Rhythm", formula: "Lifelong 2-product Dinacharya" },
-] as const;
+const formulations = [
+  ["Avipattikar", "Churna"],
+  ["Ezee", "Churna"],
+  ["Bhoomi Amla", "Churna"],
+  ["Yashtimadhu", "Tablets"],
+];
 
 export function GutKitHeroBanner() {
-  const slot = imageSlots.packagingBoxes;
-
   return (
-    // No borders of its own: it now sits between the shelf and Rituals, which already draw the lines above and below it.
-    <section className="bg-[#FAF6F0] py-14 sm:py-18 md:py-20">
+    <section id="gut-health-kit" aria-labelledby="gut-health-kit-heading"
+      className="scroll-mt-24 border-y border-brand-sand bg-[#F4EADD] text-[#43290F]">
       <Container width="wide">
-        <div className="overflow-hidden rounded-3xl border border-[#DFCDB7] bg-white shadow-sm lg:grid lg:grid-cols-2 lg:items-stretch">
-          {/* Real product shot, not a decorative card */}
-          <div className="relative aspect-[16/10] bg-[#EFE4D6] lg:aspect-auto">
-            {slot.src && (
-              <Image
-                src={slot.src}
-                alt={slot.alt}
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            )}
-            <span className="absolute left-4 top-4 rounded-full bg-brand-leaf-green px-3.5 py-1.5 font-sans text-sm font-bold text-white shadow-md">
-              Save ₹99
-            </span>
+        <div className="mx-auto grid max-w-7xl items-center gap-7 py-8 sm:py-12 md:grid-cols-[1.05fr_1fr] md:gap-12 lg:gap-20 lg:py-16">
+          <div className="relative isolate overflow-hidden bg-[#382B1D]">
+            <Image src="/images/mortar-pestle.jpg" alt="A stone mortar and pestle in sunlight"
+              width={800} height={800} sizes="(min-width: 1280px) 610px, (min-width: 768px) 48vw, 100vw"
+              className="aspect-[1.6] h-auto w-full object-cover md:aspect-square" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#20180D]/90 via-transparent to-transparent" />
+            <h2 id="gut-health-kit-heading" className="absolute inset-x-5 bottom-5 font-serif text-[clamp(2.5rem,5.6vw,5.8rem)] font-medium leading-[0.92] tracking-tight text-[#FFF8EA] sm:inset-x-8 sm:bottom-8">
+              Gut health<br /><i className="font-normal">ritual kit</i>
+            </h2>
           </div>
 
-          {/* Offer details */}
-          <div className="flex flex-col gap-5 p-6 sm:p-8 lg:p-10">
-            <span className="font-sans text-sm font-bold uppercase tracking-[0.18em] text-[#8C5E28]">
-              3-Phase Panchakarma Kit
-            </span>
-
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-brand-primary">
-              The Unhurried Gut Health Ritual Kit
-            </h2>
-
-            <p className="font-sans text-base leading-relaxed text-brand-primary/90 max-w-lg">
-              A 14-day progressive ritual that decelerates digestion through 4 classical formulations and a custom Matra measuring spoon.
-            </p>
-
-            <div className="flex flex-col gap-2.5 border-y border-[#DFCDB7] py-4">
-              {phases.map((phase) => (
-                <div key={phase.days} className="flex items-baseline gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.45rem] size-1.5 shrink-0 self-start rounded-full bg-[#C49A45]"
-                  />
-                  <p className="font-sans text-sm text-brand-primary">
-                    <span className="font-semibold">{phase.name}</span>
-                    <span className="text-brand-primary/68"> ({phase.days}) &middot; {phase.formula}</span>
-                  </p>
-                </div>
+          <div className="max-w-lg">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-brand-leaf-green">14 days · 3 phases</p>
+            <h3 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">Inside the kit</h3>
+            <ul className="mt-4 divide-y divide-[#CBB69E] border-y border-[#CBB69E]">
+              {formulations.map(([name, form]) => (
+                <li key={name} className="flex items-baseline justify-between gap-4 py-2.5">
+                  <span className="font-serif text-2xl font-medium">{name}</span>
+                  <span className="font-sans text-xs text-[#65523C]">{form}</span>
+                </li>
               ))}
+            </ul>
+            <p className="mt-4 font-sans text-sm leading-relaxed">Includes a Matra measuring spoon and a day-by-day guide.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/rituals/unhurried-gut-health" className="inline-flex min-h-12 items-center gap-4 bg-brand-primary px-5 font-sans text-sm font-semibold text-white hover:bg-[#43290F] focus-visible:outline-2 focus-visible:outline-offset-4">
+                Explore the kit <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+              <p className="flex items-baseline gap-2 font-sans">
+                <strong className="text-xl">₹949</strong>
+                <s className="text-sm text-[#65523C]">₹1,048</s>
+              </p>
             </div>
-
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-bold font-serif text-3xl text-brand-primary">₹949</span>
-                <span className="line-through text-brand-primary/58 text-base">₹1,048</span>
-              </div>
-              <Button href="/rituals/unhurried-gut-health" size="md">
-                Explore 14-Day Protocol
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
-
-            <p className="font-sans text-sm text-brand-primary/60">
-              Lic. 25D/23/99 &middot; No synthetic binders
-            </p>
           </div>
         </div>
       </Container>

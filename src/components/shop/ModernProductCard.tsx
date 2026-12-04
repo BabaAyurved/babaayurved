@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Check, Heart } from "lucide-react";
 import type { Product } from "@/content/products";
 import { imageSlots } from "@/content/assets";
@@ -10,10 +11,9 @@ import { useWishlist } from "@/context/WishlistContext";
 
 type ModernProductCardProps = {
   product: Product;
-  onInspect: (product: Product) => void;
 };
 
-export function ModernProductCard({ product, onInspect }: ModernProductCardProps) {
+export function ModernProductCard({ product }: ModernProductCardProps) {
   const { addToCart } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const [isAdded, setIsAdded] = useState(false);
@@ -21,18 +21,12 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
   const slot = imageSlots[product.imageSlot] || imageSlots.hero;
   const wishlisted = isWishlisted(product.id);
 
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleAddToCart = () => {
     addToCart(product, 1);
     setIsAdded(true);
     setIsPopping(true);
     setTimeout(() => setIsPopping(false), 220);
     setTimeout(() => setIsAdded(false), 1800);
-  };
-
-  const handleToggleWishlist = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    toggleWishlist(product);
   };
 
   const badgeLabel = product.isBestSeller ? "Best Seller" : product.isNewArrival ? "New" : product.badge;
@@ -43,7 +37,12 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
   const subtitle = `${product.packSize} · ${product.form.split(" (")[0]}`;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-solid border-brand-sand/60 bg-white shadow-2xs transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-solid border-brand-sand/60 bg-white shadow-2xs transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-brand-primary">
+      <Link
+        href={`/products/${product.id}`}
+        aria-label={`View ${product.name} details`}
+        className="absolute inset-0 z-10"
+      />
       {/* Image Panel */}
       <div className="relative m-3 aspect-square overflow-hidden rounded-xl bg-[#F4F1EB]">
         {slot.src ? (
@@ -52,7 +51,7 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
             alt={slot.alt}
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
-            className="object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center font-serif text-xs text-brand-leaf-green">
@@ -70,8 +69,8 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
 
         <button
           type="button"
-          onClick={handleToggleWishlist}
-          className="absolute left-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-brand-primary/82 shadow-2xs backdrop-blur-xs transition-all hover:scale-110 hover:text-brand-primary active:scale-90"
+          onClick={() => toggleWishlist(product)}
+          className="absolute left-2.5 top-2.5 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-brand-primary/82 shadow-2xs backdrop-blur-xs transition-all hover:scale-110 hover:text-brand-primary active:scale-90"
           aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
           aria-pressed={wishlisted}
         >
@@ -81,12 +80,8 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
 
       {/* Info */}
       <div className="flex flex-1 flex-col gap-1.5 px-5 pb-5">
-        <h3
-          onClick={() => onInspect(product)}
-          className="cursor-pointer font-sans text-base font-extrabold uppercase tracking-tight text-brand-primary transition-colors hover:text-brand-leaf-green"
-        >
-          {product.name}
-          <sup className="ml-0.5 text-[12px]">®</sup>
+        <h3 className="font-sans text-base font-extrabold uppercase tracking-tight text-brand-primary transition-colors group-hover:text-brand-leaf-green">
+          {product.name}<sup className="ml-0.5 text-[12px]">®</sup>
         </h3>
 
         <p className="font-sans text-[13px] font-semibold uppercase tracking-wider text-[#B8863B]">
@@ -105,7 +100,7 @@ export function ModernProductCard({ product, onInspect }: ModernProductCardProps
           <button
             type="button"
             onClick={handleAddToCart}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2 font-sans text-[13px] font-bold uppercase tracking-wider transition-all duration-200 ease-out active:scale-95 ${
+            className={`relative z-20 inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2 font-sans text-[13px] font-bold uppercase tracking-wider transition-all duration-200 ease-out active:scale-95 ${
               isPopping ? "scale-105" : "scale-100"
             } ${
               isAdded

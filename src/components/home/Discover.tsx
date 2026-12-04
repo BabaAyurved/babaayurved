@@ -52,7 +52,7 @@ export function Discover() {
               <h3 className="font-serif text-2xl font-medium text-ink">Browse by daily ritual</h3>
             </div>
             <Link
-              href="/#rituals"
+              href="/rituals"
               className="hidden font-sans text-xs font-medium uppercase tracking-label text-tone-muted hover:text-indigo sm:inline-block"
             >
               Learn the classical sequence &rarr;

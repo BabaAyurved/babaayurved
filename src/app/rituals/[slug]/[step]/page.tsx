@@ -203,7 +203,7 @@ function StepContent({
           </div>
           <p className="text-center">
             <Link
-              href="/#rituals"
+              href="/rituals"
               className={`${label} text-[#8C5E28] underline-offset-[0.5em] transition-colors hover:text-[#2A1808] hover:underline`}
             >
               Back to all rituals

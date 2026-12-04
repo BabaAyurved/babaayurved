@@ -31,8 +31,7 @@ export type NavItem = {
  * no journal link: a dead link is worse than an absent one.
  */
 export const primaryNav: readonly NavItem[] = [
-  { label: "Rituals", href: "/#rituals" },
+  { label: "Rituals", href: "/rituals" },
   { label: "Our heritage", href: "/#heritage" },
-  { label: "Sourcing", href: "/#provenance" },
   { label: "Shop", href: "/shop", emphasis: true },
 ];

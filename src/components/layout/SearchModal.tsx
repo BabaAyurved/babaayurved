@@ -130,7 +130,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     {matchedProducts.map((product) => (
                       <li key={product.id}>
                         <Link
-                          href="/shop"
+                          href={`/products/${product.id}`}
                           onClick={handleClose}
                           className="flex items-center justify-between rounded-sm p-3 transition-colors hover:bg-paper-deep focus-visible:bg-paper-deep focus-visible:outline-indigo"
                         >
@@ -213,15 +213,6 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 >
                   <span className="block font-serif text-sm font-medium text-ink">Evening Ratricharya</span>
                   <span className="block font-sans text-xs text-tone-muted">Padabhyanga, calming taila</span>
-                </Link>
-
-                <Link
-                  href="/#provenance"
-                  onClick={handleClose}
-                  className="block rounded-sm border border-line p-3 transition-colors hover:bg-paper-deep"
-                >
-                  <span className="block font-serif text-sm font-medium text-ink">Botanical Sourcing</span>
-                  <span className="block font-sans text-xs text-tone-muted">Central Indian wild-harvested herbs</span>
                 </Link>
 
                 <Link

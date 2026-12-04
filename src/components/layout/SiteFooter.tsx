@@ -72,7 +72,6 @@ export function SiteFooter() {
                 <li><Link href="/about" className={linkClass}>About Us</Link></li>
                 <li><Link href="/community" className={linkClass}>Community Stories</Link></li>
                 <li><Link href="/#heritage" className={linkClass}>Family Heritage</Link></li>
-                <li><Link href="/#provenance" className={linkClass}>Botanical Herbarium</Link></li>
                 <li><Link href="/design-system" className={linkClass}>Design System</Link></li>
                 <li><Link href="/brand/contact-sheet.html" className={linkClass} target="_blank">Brand Contact Sheet ↗</Link></li>
               </ul>

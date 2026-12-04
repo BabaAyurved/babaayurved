@@ -78,11 +78,11 @@ export const imageSlots: Record<ImageSlotName, ImageSlot> = {
     temporary: false,
   },
   heritage: {
-    src: "/brand/heritage/vaidya-research.jpg",
-    alt: "Ayurvedic researcher and compounding scientist in white coat analyzing herbal extract and botanical powders in modern apothecary lab.",
-    focal: "50% 30%",
-    brief: "Clean modern compounding scientist in apothecary research laboratory.",
-    temporary: false,
+    src: "/brand/heritage/apothecary-counter.webp",
+    alt: "A brass scoop rests among dried roots on a wooden pharmacy counter.",
+    focal: "50% 50%",
+    brief: "Generated editorial illustration of an Ayurvedic apothecary counter.",
+    temporary: true,
   },
   provenance: {
     src: "/brand/packaging/packaging-boxes-stack.webp",

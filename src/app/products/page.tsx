@@ -33,7 +33,7 @@ export default function ProductsPage() {
               All Classical Preparations
             </Heading>
             <p className="max-w-2xl font-serif text-sm text-brand-primary/86 sm:text-base">
-              Filter by daily practice or preparation form. Select any card to inspect classical references, timing, and botanical ingredients.
+              Filter by daily practice or preparation form. Open a product card for specifications, reviews, and purchase options.
             </p>
           </div>
 

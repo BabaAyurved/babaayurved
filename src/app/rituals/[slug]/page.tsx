@@ -73,7 +73,7 @@ async function RitualContent({ params }: { params: PageProps<"/rituals/[slug]">[
         <Container className="grid gap-10 md:grid-cols-12 md:gap-10">
           <div className="flex flex-col gap-6 md:col-span-6">
             <Link
-              href="/#rituals"
+              href="/rituals"
               className="inline-flex min-h-11 w-fit items-center font-sans text-ui text-indigo underline underline-offset-[0.35em]"
             >
               All rituals

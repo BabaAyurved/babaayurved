@@ -2,10 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import { SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
-import { featuredProducts, productCategories, type Product } from "@/content/products";
+import { ArrowUpDown, RefreshCw } from "lucide-react";
+import { featuredProducts, productCategories } from "@/content/products";
 import { ModernProductCard } from "./ModernProductCard";
-import { ProductDetailModal } from "./ProductDetailModal";
 import { Button } from "@/components/ui/Button";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -31,7 +30,6 @@ export function ProductCatalog() {
     setActiveCategory(requestedCategory);
   }
   const [sortBy, setSortBy] = useState<SortOption>("featured");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   // Keeps the address bar in step with the chosen pill, so a copied link reopens the same view and a
   // menu entry for the category already showing is not mistaken for "no change". Native history calls
@@ -165,7 +163,6 @@ export function ProductCatalog() {
             <ModernProductCard
               key={product.id}
               product={product}
-              onInspect={(p) => setSelectedProduct(p)}
             />
           ))}
         </div>
@@ -184,11 +181,6 @@ export function ProductCatalog() {
         </Button>
       </div>
 
-      {/* Product Detail Modal */}
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
     </div>
   );
 }

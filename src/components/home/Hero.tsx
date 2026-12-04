@@ -116,12 +116,6 @@ export function Hero() {
     }
   };
 
-  const scrollToCatalog = () => {
-    const el = document.getElementById("shop") || document.getElementById("catalog-grid");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <section 
@@ -451,15 +445,13 @@ export function Hero() {
 
         {/* CTA Button & Short Copy */}
         <div className="shrink-0 flex flex-col gap-2.5 px-5">
-          <button
-            type="button"
-            onClick={scrollToCatalog}
+          <a href="#ritual-kits"
             style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
             className="w-full flex items-center justify-center gap-2.5 rounded-full py-3.5 font-sans text-xs font-bold uppercase tracking-wider shadow-2xl transition-all active:scale-[0.98] cursor-pointer"
           >
-            <span>EXPLORE OUR COLLECTION</span>
+            <span>EXPLORE RITUAL KITS</span>
             <ShoppingBag className="h-4 w-4" />
-          </button>
+          </a>
         </div>
 
       </div>
@@ -485,15 +477,13 @@ export function Hero() {
 
               {/* High-Contrast Pure White Pill Button */}
               <div className="mt-8 flex items-center">
-                <button
-                  type="button"
-                  onClick={scrollToCatalog}
+                <a href="#ritual-kits"
                   style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
                   className="group flex items-center gap-3 rounded-full px-8 py-4 font-sans text-xs md:text-sm font-bold uppercase tracking-wider shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
-                  <span>EXPLORE OUR COLLECTION</span>
+                  <span>EXPLORE RITUAL KITS</span>
                   <ShoppingBag className="h-4 w-4 transition-transform group-hover:scale-110" />
-                </button>
+                </a>
               </div>
 
               {/* Precision Technical & Philosophical Copy in Clean White */}
@@ -501,14 +491,7 @@ export function Hero() {
                 style={{ color: "rgba(255, 255, 255, 0.85)" }}
                 className="mt-7 max-w-xl font-sans text-xs sm:text-sm md:text-base leading-relaxed font-normal"
               >
-                For over 150 years, Ayurveda has been a part of our family&rsquo;s journey. Inspired by classical Ayurvedic wisdom and the knowledge passed down through generations, we bring you carefully crafted formulations made with a deep respect for nature and tradition.
-              </p>
-
-              <p
-                style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                className="mt-4 max-w-xl font-sans text-xs sm:text-sm md:text-base leading-relaxed font-normal"
-              >
-                Every ingredient is thoughtfully chosen, and every formulation is prepared with care, purity and consistency. Because we believe that good health begins with trust in what you consume.
+                Ayurvedic ritual kits from our family pharmacy in Gwalior. Explore the range for men, women and gut health.
               </p>
             </div>
 

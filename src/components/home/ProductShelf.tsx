@@ -103,7 +103,7 @@ function PackButton({ item, compact, onOpen }: { item: ShelfItem; compact: boole
 function NameTag({ item }: { item: ShelfItem }) {
   return (
     <div className="text-center">
-      <div className="font-sans text-[14px] leading-tight font-semibold text-[#2A1808] sm:text-[14px]">{item.short}</div>
+      <Link href={`/products/${item.source.id}`} className="font-sans text-[14px] leading-tight font-semibold text-[#2A1808] underline-offset-4 hover:underline">{item.short}</Link>
       <div className="mt-0.5 font-sans text-[14px] text-[#8C5E28] tabular-nums sm:text-[14px]">₹{item.source.indicativePrice}</div>
     </div>
   );
@@ -484,6 +484,7 @@ function ProductPage({
             <div className="flex gap-3"><dt className="w-24 shrink-0 font-semibold">Dispatch</dt><dd className="text-[#5C2E06]/80">Cold-sealed and dispatched directly from Gwalior</dd></div>
             <div className="flex gap-3"><dt className="w-24 shrink-0 font-semibold">Prepared by</dt><dd className="text-[#5C2E06]/80">Phoolchand Aushdhalaya, Mfg. Lic. 25D/23/99</dd></div>
           </dl>
+          <Link href={`/products/${p.id}`} className="mt-4 inline-block font-semibold underline underline-offset-4">View full product details</Link>
 
           <div className="mt-8 border-t border-[#D5BF9F]">
             {sections.map(([title, body]) => {

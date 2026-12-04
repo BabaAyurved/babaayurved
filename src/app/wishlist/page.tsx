@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -9,13 +8,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { Button } from "@/components/ui/Button";
 import { ModernProductCard } from "@/components/shop/ModernProductCard";
-import { ProductDetailModal } from "@/components/shop/ProductDetailModal";
 import { useWishlist } from "@/context/WishlistContext";
-import type { Product } from "@/content/products";
 
 export default function WishlistPage() {
   const { items } = useWishlist();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   return (
     <Section tone="paper" className="py-14 md:py-24">
@@ -45,7 +41,7 @@ export default function WishlistPage() {
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {items.map((product) => (
-              <ModernProductCard key={product.id} product={product} onInspect={setSelectedProduct} />
+              <ModernProductCard key={product.id} product={product} />
             ))}
           </div>
         )}
@@ -55,9 +51,6 @@ export default function WishlistPage() {
         </Link>
       </Container>
 
-      {selectedProduct && (
-        <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
-      )}
     </Section>
   );
 }

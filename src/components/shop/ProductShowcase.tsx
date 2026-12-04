@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Eye, ArrowUpRight } from "lucide-react";
-import { featuredProducts, productCategories, type Product } from "@/content/products";
+import Link from "next/link";
+import { featuredProducts, productCategories } from "@/content/products";
 import { imageSlots } from "@/content/assets";
-import { ProductDetailModal } from "./ProductDetailModal";
 import { Button } from "@/components/ui/Button";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export function ProductShowcase() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const filteredProducts =
     activeCategory === "all"
@@ -73,15 +71,6 @@ export function ProductShowcase() {
                     {product.form}
                   </div>
 
-                  {/* Quick Inspect Hover Button */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-ivory/95 text-brand-primary opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 hover:bg-brand-primary hover:text-brand-ivory focus-visible:opacity-100 focus-visible:outline-brand-primary"
-                    aria-label={`Inspect ${product.name}`}
-                  >
-                    <Eye className="h-4 w-4" />
-                  </button>
                 </div>
 
                 {/* Content */}
@@ -113,14 +102,13 @@ export function ProductShowcase() {
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProduct(product)}
+                    <Link
+                      href={`/products/${product.id}`}
+                      aria-label={`View ${product.name}`}
                       className="inline-flex items-center gap-1 rounded-sm border border-brand-primary/30 px-3 py-1.5 font-sans text-xs font-semibold text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-ivory"
                     >
-                      <span>Inspect</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
+                      <span className="after:absolute after:inset-0">View details</span>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -142,11 +130,6 @@ export function ProductShowcase() {
         </Button>
       </div>
 
-      {/* Product Detail Modal */}
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
     </div>
   );
 }

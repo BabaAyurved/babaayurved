@@ -1,18 +1,14 @@
-import { ArtworkSection } from "@/components/home/ArtworkSection";
-import { ClosingMoment } from "@/components/home/ClosingMoment";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
 import { Heritage } from "@/components/home/Heritage";
-import { GutKitHeroBanner } from "@/components/home/GutKitHeroBanner";
+import { RitualKitCollection } from "@/components/home/RitualKitCollection";
 import { ProductShelf } from "@/components/home/ProductShelf";
-import { Provenance } from "@/components/home/Provenance";
-import { Rituals } from "@/components/home/Rituals";
+import { ProductSpotlight } from "@/components/home/ProductSpotlight";
+import { RitualFilms } from "@/components/home/RitualFilms";
+import { CollectionGallery } from "@/components/home/CollectionGallery";
 
 /**
- * Homepage, in the order a first-time visitor decides: who we are (hero, trust strip), what we
- * sell (the shelf, then the one kit), how it is lived (rituals), why to trust us (heritage,
- * provenance, artwork), and the way on (closing). The two selling blocks sit together instead of
- * being split by a teaching section.
+ * Place the assurance strip between the hero and the three ritual kits.
  *
  * StaggerTestimonials is left out until real customer stories exist: content/testimonials.ts only
  * holds "awaiting a customer story" placeholders, which read as an unfinished page.
@@ -22,13 +18,12 @@ export default function Home() {
     <>
       <Hero />
       <TrustBar />
+      <RitualKitCollection />
       <ProductShelf />
-      <GutKitHeroBanner />
-      <Rituals />
       <Heritage />
-      <Provenance />
-      <ArtworkSection />
-      <ClosingMoment />
+      <ProductSpotlight />
+      <RitualFilms />
+      <CollectionGallery />
     </>
   );
 }

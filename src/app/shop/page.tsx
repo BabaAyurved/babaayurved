@@ -103,7 +103,7 @@ export default function ShopPage() {
               Seven classical forms
             </Heading>
             <Text className="text-sm text-brand-primary/82">
-              Our trade catalogue comprises approximately 174 SKUs. Consumer naming conventions are being reviewed with our Vaidya before individual product pages launch.
+              Our trade catalogue comprises approximately 174 SKUs. Open a product in the catalogue above for its ingredients, pack size, and preparation details.
             </Text>
           </div>
           <div className="md:col-span-7">
