@@ -392,11 +392,9 @@ export function Hero() {
           <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col gap-3">
             <h1
               style={{ color: "#FFFFFF" }}
-              className="pointer-events-none font-sans text-[1.6rem] sm:text-3xl font-extrabold uppercase tracking-tight leading-[1.08] [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]"
+              className="pointer-events-none font-sans text-xl font-bold tracking-tight leading-tight sm:text-2xl [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]"
             >
-              Rooted in Tradition. <br />
-              Made with Care. <br />
-              Guided by Nature.
+              Ayurveda, made with care.
             </h1>
 
             <div className="flex items-center justify-between">
@@ -459,24 +457,21 @@ export function Hero() {
       {/* ======================================================== */}
       {/* DESKTOP VIEW (hidden on mobile, md:flex)                  */}
       {/* ======================================================== */}
-      <div className="hidden md:flex flex-col justify-between flex-1">
+      <div className="hidden flex-1 flex-col justify-end md:flex">
         {/* Main Desktop Hero Content Area */}
         <div className="relative z-20 w-full px-6 py-8 md:px-12 md:py-14">
           <div className="mx-auto max-w-7xl flex flex-col md:flex-row md:items-end justify-between gap-10">
             {/* Left Text Block */}
             <div className="max-w-2xl">
-              {/* Monumental All-Caps Pure White Headline */}
               <h1 
                 style={{ color: "#FFFFFF" }}
-                className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.9rem] font-extrabold uppercase tracking-tight leading-[1.05]"
+                className="max-w-[20ch] font-sans text-3xl font-bold tracking-tight leading-tight lg:text-4xl xl:text-5xl"
               >
-                ROOTED IN TRADITION. <br />
-                MADE WITH CARE. <br />
-                <span style={{ color: "#FFFFFF" }}>GUIDED BY NATURE.</span>
+                Ayurveda, made with care.
               </h1>
 
               {/* High-Contrast Pure White Pill Button */}
-              <div className="mt-8 flex items-center">
+              <div className="mt-5 flex items-center">
                 <a href="#ritual-kits"
                   style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
                   className="group flex items-center gap-3 rounded-full px-8 py-4 font-sans text-xs md:text-sm font-bold uppercase tracking-wider shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
@@ -486,13 +481,6 @@ export function Hero() {
                 </a>
               </div>
 
-              {/* Precision Technical & Philosophical Copy in Clean White */}
-              <p 
-                style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                className="mt-7 max-w-xl font-sans text-xs sm:text-sm md:text-base leading-relaxed font-normal"
-              >
-                Ayurvedic ritual kits from our family pharmacy in Gwalior. Explore the range for men, women and gut health.
-              </p>
             </div>
 
             {/* Minimalist Editorial Carousel Controls */}

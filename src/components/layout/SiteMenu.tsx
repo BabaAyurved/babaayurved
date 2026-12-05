@@ -27,10 +27,11 @@ const primary = [
   siteLinks.home,
 ] as const;
 
-const rowClass = "flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left font-sans text-sm font-medium leading-snug hover:bg-brand-cream focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:px-6 sm:text-base";
+const rowClass = "inline-flex min-h-11 items-center gap-3 py-1 text-left font-serif text-xl leading-snug hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-2xl";
+const utilityClass = "inline-flex min-h-11 items-center font-sans text-sm font-medium underline-offset-4 hover:underline";
 
 /**
- * Full-screen menu for phones and tablets (hidden from lg up, where the pill menu shows).
+ * Side drawer for phones and tablets (hidden from lg up, where the pill menu shows).
  * It exists because the homepage header used to carry no menu at all below lg, and the phone
  * bottom dock has no Rituals or Community entry.
  *
@@ -154,73 +155,85 @@ export function SiteMenu({ className }: { className?: string }) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.28, ease: EASE }}
-                className="fixed inset-0 z-[960] flex flex-col overflow-y-auto overscroll-contain bg-[#FAF6F0] text-brand-primary"
+                className="fixed inset-0 z-[960]"
               >
-                <div className="sticky top-0 z-10 flex min-h-14 shrink-0 items-center justify-between border-b border-brand-sand bg-brand-cream px-4 sm:px-6">
-                  <span className="font-sans text-base font-semibold">Menu</span>
-                  <Link href={siteLinks.home.href} onClick={() => close(false)} aria-label="Baba Ayurved Pharmacy, home">
-                    <BrandLogo variant="primary" size="sm" className="h-7 w-auto" alt="Baba Ayurved Pharmacy" />
-                  </Link>
-                  <button
-                    ref={closeRef}
-                    type="button"
-                    onClick={() => close(true)}
-                    aria-label="Close menu"
-                    className="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-brand-sand/60 focus-visible:outline-2"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <nav aria-label="Primary" className="pb-[env(safe-area-inset-bottom,0px)]">
-                  <ul className="divide-y divide-brand-sand border-b border-brand-sand bg-brand-off-white">
-                    <li>
-                      <button type="button" className={`${rowClass} justify-between`} aria-expanded={collectionOpen} aria-controls={collectionId} onClick={() => setCollectionOpen((current) => !current)}>
-                        Shop by category
-                        {collectionOpen ? <Minus aria-hidden="true" size={17} /> : <Plus aria-hidden="true" size={17} />}
-                      </button>
-                      <ul id={collectionId} hidden={!collectionOpen} className="border-t border-brand-sand bg-brand-cream/55 py-1">
-                        {collectionOpen && collectionLinks.slice(1).map((link) => (
-                          <li key={link.href}>
-                            <Link href={link.href} onClick={() => close(false)} className="flex min-h-11 items-center py-2 pl-8 pr-4 text-sm hover:underline sm:pl-10">{link.label}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                    {primary.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          onClick={() => close(false)}
-                          aria-current={isActive(link.href) ? "page" : undefined}
-                          className={rowClass}
-                        >
-                          {link.label}
-                        </Link>
-
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-3 grid grid-cols-2 divide-x divide-brand-sand border-y border-brand-sand bg-brand-off-white">
-                    <Link
-                      href={siteLinks.wishlist.href}
-                      onClick={() => close(false)}
-                      className={rowClass}
-                    >
-                      {siteLinks.wishlist.label}
-                      {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
+                <div aria-hidden="true" onClick={() => close(true)} className="absolute inset-0 bg-[#21170e]/55" />
+                <m.div
+                  initial={{ x: "-100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "-100%" }}
+                  transition={{ duration: 0.28, ease: EASE }}
+                  className="relative h-full w-[calc(100%-2.5rem)] max-w-sm overflow-y-auto overscroll-contain bg-[#FAF6F0] text-brand-primary shadow-xl"
+                >
+                  <div className="sticky top-0 z-10 flex min-h-16 items-center justify-between border-b border-brand-sand bg-[#FAF6F0] px-5 sm:px-7">
+                    <Link href={siteLinks.home.href} onClick={() => close(false)} aria-label="Baba Ayurved Pharmacy, home">
+                      <BrandLogo variant="primary" size="sm" className="h-7 w-auto" alt="Baba Ayurved Pharmacy" />
                     </Link>
-                    <Link
-                      href={siteLinks.account.href}
-                      onClick={() => close(false)}
-                      className={rowClass}
+                    <button
+                      ref={closeRef}
+                      type="button"
+                      onClick={() => close(true)}
+                      aria-label="Close menu"
+                      className="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-brand-sand/60 focus-visible:outline-2"
                     >
-                      {siteLinks.account.label}
-                    </Link>
+                      <X className="h-5 w-5" />
+                    </button>
                   </div>
 
-                </nav>
+                  <nav aria-label="Primary" className="px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:px-7">
+                    <ul>
+                      <li>
+                        <button type="button" className={rowClass} aria-expanded={collectionOpen} aria-controls={collectionId} onClick={() => setCollectionOpen((current) => !current)}>
+                          Shop by category
+                          {collectionOpen ? <Minus aria-hidden="true" size={17} /> : <Plus aria-hidden="true" size={17} />}
+                        </button>
+                        <ul id={collectionId} hidden={!collectionOpen} className="mb-2 ml-1 border-l border-brand-sand pl-4">
+                          {collectionOpen && collectionLinks.slice(1).map((link) => (
+                            <li key={link.href}>
+                              <Link href={link.href} onClick={() => close(false)} className={utilityClass}>{link.label}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                      {primary.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            onClick={() => close(false)}
+                            aria-current={isActive(link.href) ? "page" : undefined}
+                            className={rowClass}
+                          >
+                            {link.label}
+                          </Link>
+
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-4 flex flex-wrap gap-x-6 border-t border-brand-sand pt-2">
+                      <Link
+                        href={siteLinks.wishlist.href}
+                        onClick={() => close(false)}
+                        className={utilityClass}
+                      >
+                        {siteLinks.wishlist.label}
+                        {wishlistCount > 0 ? ` (${wishlistCount})` : ""}
+                      </Link>
+                      <Link
+                        href={siteLinks.account.href}
+                        onClick={() => close(false)}
+                        className={utilityClass}
+                      >
+                        {siteLinks.account.label}
+                      </Link>
+                    </div>
+
+                    <div className="mt-3 border-t border-brand-sand pt-4">
+                      <p className="font-serif text-lg">Need help?</p>
+                      <a href="mailto:hello@babaayurved.com" className={`${utilityClass} break-all`}>hello@babaayurved.com</a>
+                    </div>
+                  </nav>
+                </m.div>
               </m.div>
             )}
           </AnimatePresence>,
