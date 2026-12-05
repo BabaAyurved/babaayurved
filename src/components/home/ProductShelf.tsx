@@ -210,16 +210,13 @@ export function ProductShelf() {
   return (
     <section
       id="shop"
-      aria-label="Classical botanical formulations"
+      aria-labelledby="product-shelf-heading"
       className="w-full overflow-hidden bg-[#F4ECE1] py-14 sm:py-16 md:py-20 border-y border-[#DFCDB7]"
     >
       <div className="mx-auto max-w-[1720px] px-4 sm:px-6 md:px-10 lg:px-12">
         <PackDefs />
         <Reveal className="mb-10 md:mb-14 max-w-3xl">
-          <span className="font-sans text-[13px] font-bold uppercase tracking-[0.25em] text-[#8C5E28] block mb-2">
-            Classical Botanical Formulations
-          </span>
-          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-[#2A1808] leading-[1.05]">
+          <h2 id="product-shelf-heading" className="font-sans text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-black uppercase tracking-tight text-[#2A1808] leading-[1.05]">
             SUPPORT FOR MENTAL AND PHYSICAL OPTIMIZATION<sup>†</sup>
           </h2>
           {!open && (
