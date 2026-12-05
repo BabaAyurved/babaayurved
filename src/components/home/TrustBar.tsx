@@ -4,17 +4,14 @@ const stats = [
   {
     icon: ShieldCheck,
     stat: "99.8%+ Verified Purity",
-    caption: "Zero synthetic preservatives or dyes",
   },
   {
     icon: Clock,
     stat: "150+ Years Lineage",
-    caption: "Phoolchand Aushdhalaya, MP",
   },
   {
     icon: Truck,
     stat: "High-Velocity Logistics",
-    caption: "Cold-sealed, dispatched directly",
   },
 ] as const;
 
@@ -28,12 +25,9 @@ export function TrustBar() {
             className="flex flex-1 items-center justify-center gap-4 py-6 sm:px-6 sm:py-0"
           >
             <item.icon className="h-8 w-8 shrink-0 text-brand-leaf-green" strokeWidth={1.5} />
-            <div className="flex flex-col">
-              <span className="font-sans text-xl sm:text-2xl font-black uppercase tracking-wide text-brand-primary leading-tight">
-                {item.stat}
-              </span>
-              <span className="font-sans text-xs sm:text-sm text-brand-primary/76">{item.caption}</span>
-            </div>
+            <span className="font-sans text-xl sm:text-2xl font-black uppercase tracking-wide text-brand-primary leading-tight">
+              {item.stat}
+            </span>
           </div>
         ))}
       </div>

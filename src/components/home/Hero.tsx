@@ -484,30 +484,7 @@ export function Hero() {
             </div>
 
             {/* Minimalist Editorial Carousel Controls */}
-            <div className="flex flex-col items-start md:items-end gap-3 z-20 pb-2">
-              <div className="flex items-center gap-3">
-                <span 
-                  style={{ color: "#FFFFFF" }}
-                  className="font-sans text-xs font-bold tracking-widest uppercase opacity-90"
-                >
-                  0{currentIndex + 1} <span style={{ color: "rgba(255, 255, 255, 0.4)" }}>/ 0{slides.length}</span>
-                </span>
-
-                <span 
-                  style={{ color: "rgba(255, 255, 255, 0.25)" }}
-                  className="text-xs"
-                >
-                  •
-                </span>
-
-                <span 
-                  style={{ color: "rgba(255, 255, 255, 0.85)" }}
-                  className="font-sans text-[13px] font-medium tracking-wider uppercase"
-                >
-                  {slides[currentIndex].caption}
-                </span>
-              </div>
-
+            <div className="z-20 pb-2">
               <div className="flex items-center gap-3">
                 {/* Prev Button */}
                 <button
