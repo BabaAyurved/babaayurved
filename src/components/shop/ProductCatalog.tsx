@@ -3,7 +3,8 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpDown, RefreshCw } from "lucide-react";
-import { featuredProducts, productCategories } from "@/content/products";
+import { useCart } from "@/context/CartContext";
+import { productCategories } from "@/content/products";
 import { ModernProductCard } from "./ModernProductCard";
 import { Button } from "@/components/ui/Button";
 
@@ -19,6 +20,7 @@ function categoryFromQuery(value: string | null): string {
  * (a static route fails to build otherwise).
  */
 export function ProductCatalog() {
+  const { products: featuredProducts, catalogStatus } = useCart();
   const searchParams = useSearchParams();
   const requestedCategory = categoryFromQuery(searchParams.get("category"));
   const [activeCategory, setActiveCategory] = useState<string>(requestedCategory);
@@ -62,10 +64,11 @@ export function ProductCatalog() {
     }
 
     return list;
-  }, [activeCategory, sortBy]);
+  }, [activeCategory, sortBy, featuredProducts]);
 
   return (
     <div className="flex flex-col gap-8 md:gap-10">
+      {catalogStatus !== "ready" && <p role="status">{catalogStatus === "loading" ? "Loading products…" : "The catalog could not be loaded. Please refresh."}</p>}
       {/* Filter and Sort Toolbar */}
       <div className="flex flex-col gap-4 border-b border-solid border-brand-sand/60 pb-6 sm:flex-row sm:items-center sm:justify-between">
         {/* Category Pills Bar (Horizontal Scroll on Mobile) */}

@@ -9,6 +9,8 @@ import { ModernProductCard } from "@/components/shop/ModernProductCard";
 import { ProductPurchase } from "@/components/shop/ProductPurchase";
 import { ProductReviews } from "@/components/shop/ProductReviews";
 import { imageSlots } from "@/content/assets";
+import { catalog, productVariants } from "@/lib/shopify";
+import { Suspense } from "react";
 import { featuredProducts, productCategories } from "@/content/products";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
@@ -19,7 +21,7 @@ export function generateStaticParams() {
 
 async function getProduct(params: ProductPageProps["params"]) {
   const { id } = await params;
-  const product = featuredProducts.find((item) => item.id === id);
+  const product = (await catalog()).find((item) => item.id === id) ?? featuredProducts.find((item) => item.id === id);
   if (!product) notFound();
   return product;
 }
@@ -29,11 +31,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return { title: product.name, description: product.description };
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+export default function ProductPage(props: ProductPageProps) {
+  return <Suspense fallback={<p className="p-8">Loading product…</p>}><ProductContent {...props} /></Suspense>;
+}
+
+async function ProductContent({ params }: ProductPageProps) {
   const product = await getProduct(params);
+  const variants = product.variantId ? await productVariants(product.id) : [];
   const slot = imageSlots[product.imageSlot];
   const category = productCategories.find(({ id }) => id === product.category);
-  const otherProducts = featuredProducts.filter(({ id }) => id !== product.id);
+  const otherProducts = (await catalog()).filter(({ id }) => id !== product.id);
   const related = [
     ...otherProducts.filter(({ category }) => category === product.category),
     ...otherProducts.filter(({ category }) => category !== product.category),
@@ -50,7 +57,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-12">
           <div className="relative aspect-square overflow-hidden rounded-2xl border border-brand-sand bg-brand-cream">
             {slot.src ? (
-              <Image src={slot.src} alt={slot.alt} fill sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 100vw" className="object-cover object-center" />
+              <Image src={product.image || slot.src!} alt={slot.alt} fill sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 100vw" className="object-cover object-center" />
             ) : <p className="grid h-full place-items-center">Photograph pending</p>}
           </div>
           <div className="space-y-4 rounded-2xl border border-brand-sand bg-white p-5 sm:p-8">
@@ -58,12 +65,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <h1 className="font-serif text-4xl leading-tight sm:text-5xl">{product.name}</h1>
             <p lang="sa" className="font-hindi text-lg">{product.sanskritName}</p>
             <p>{product.packSize} · {product.form}</p>
-            <div className="flex flex-wrap items-baseline gap-3">
+            {variants.length < 2 && <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-2xl font-bold">₹{product.indicativePrice}</span>
               {product.originalPrice && <del className="text-brand-primary/70">₹{product.originalPrice}</del>}
-            </div>
+            </div>}
             <p className="leading-relaxed">{product.description}</p>
-            <ProductPurchase key={product.id} product={product} />
+            <ProductPurchase key={product.id} product={product} variants={variants} />
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm underline-offset-4">
               <a href="#product-details" className="underline">Product details</a>
               <a href="#reviews" className="underline">Product reviews</a>

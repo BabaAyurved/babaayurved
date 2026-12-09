@@ -1,0 +1,212 @@
+{{ 'baba-home.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign featured_kit = section.settings.featured_kit
+  assign hero_image = section.settings.hero_image | default: featured_kit.featured_image
+  assign rituals = section.blocks | where: 'type', 'ritual'
+  assign testimonials = section.blocks | where: 'type', 'testimonial'
+  assign most_loved = section.settings.most_loved
+  assign testimonials_count = 0
+  for block in testimonials
+    if block.settings.quote != blank and block.settings.author != blank
+      assign testimonials_count = testimonials_count | plus: 1
+    endif
+  endfor
+%}
+
+<section class="baba-home__hero" aria-labelledby="BabaHomeTitle-{{ section.id }}">
+  {% if hero_image %}
+    {{ hero_image | image_url: width: 2400 | image_tag: class: 'baba-home__hero-image', widths: '480, 720, 960, 1200, 1600, 2000, 2400', sizes: '100vw', fetchpriority: 'high' }}
+  {% else %}
+    <img class="baba-home__hero-image" src="{{ 'baba-ritual-packaging.webp' | asset_url }}" alt="" width="1536" height="1024" fetchpriority="high">
+  {% endif %}
+  <div class="baba-home__frame baba-home__hero-inner">
+    <div class="baba-home__hero-copy">
+      <p class="baba-home__label">{{ shop.name | escape }}</p>
+      <h1 id="BabaHomeTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+      {% if featured_kit != blank %}
+        <p class="baba-home__kit-title">{{ featured_kit.title | escape }}</p>
+        <a class="baba-home__button" href="{{ featured_kit.url }}">Shop the kit</a>
+      {% endif %}
+      {% if rituals.size > 0 %}
+        <a class="baba-home__hero-link" href="#rituals">Explore the rituals <span aria-hidden="true">↓</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% capture assurance_items %}
+  {% for number in (1..3) %}
+    {% assign key = 'assurance_' | append: number %}
+    {% if section.settings[key] != blank %}
+      <span>{{ section.settings[key] | escape }}</span>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign assurance_items = assurance_items | strip %}
+{% if assurance_items != blank %}
+  <div class="baba-home__assurance" role="region" aria-label="Assurances">
+    <input class="baba-home__marquee-toggle" type="checkbox" aria-label="Pause moving assurances">
+    <div class="baba-home__assurance-track">
+      <div class="baba-home__assurance-group">{{ assurance_items }}</div>
+      <div class="baba-home__assurance-group" aria-hidden="true">{{ assurance_items }}</div>
+    </div>
+  </div>
+{% endif %}
+
+{% if rituals.size > 0 %}
+  <section class="baba-home__section baba-home__frame" id="rituals">
+    <h2>Our ritual kits</h2>
+    <div class="baba-home__ritual-grid">
+      {% for block in rituals %}
+        {% liquid
+          assign kit = block.settings.kit
+          assign ritual_image = block.settings.image | default: kit.featured_image
+          assign name = block.settings.title | default: block.settings.category
+        %}
+        <article class="baba-home__ritual" {{ block.shopify_attributes }}>
+          {% if ritual_image %}
+            {{ ritual_image | image_url: width: 800 | image_tag: class: 'baba-home__ritual-image', widths: '320, 480, 640, 800', sizes: '(min-width: 800px) 33vw, 100vw', loading: 'lazy' }}
+          {% endif %}
+          <div class="baba-home__ritual-copy">
+            {% if block.settings.title != blank and block.settings.title != block.settings.category %}
+              <p class="baba-home__label">{{ block.settings.category | escape }}</p>
+            {% endif %}
+            <h3>{{ name | escape }}</h3>
+            {% if kit != blank %}
+              <a class="baba-home__button" href="{{ kit.url }}">Shop kit <span class="baba-home__sr-only">for {{ name | escape }}</span> · {{ kit.price | money }}</a>
+            {% elsif request.design_mode %}
+              <p>Select a Shopify product for this kit.</p>
+            {% endif %}
+            {% if block.settings.components.count > 0 %}
+              <details class="baba-home__components">
+                <summary>Inside the kit</summary>
+                <ul>
+                  {% for component in block.settings.components %}
+                    <li><a href="{{ component.url }}">{{ component.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+            {% capture steps %}
+              {% for number in (1..5) %}
+                {% assign title_key = 'step_' | append: number %}
+                {% assign icon_key = 'illustration_' | append: number %}
+                {% if block.settings[title_key] != blank %}
+                  <li>
+                    {% if block.settings[icon_key] != blank %}
+                      {{ block.settings[icon_key] | image_url: width: 80 | image_tag: class: 'baba-home__step-icon', width: 40, height: 40, alt: '', loading: 'lazy' }}
+                    {% endif %}
+                    <span>{{ block.settings[title_key] | escape }}</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endcapture %}
+            {% assign steps = steps | strip %}
+            {% if steps != blank %}
+              <ol class="baba-home__steps" aria-label="{{ name | escape }} ritual steps">{{ steps }}</ol>
+            {% elsif request.design_mode %}
+              <p>Add up to five approved ritual steps.</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if most_loved != blank and most_loved.products_count > 0 %}
+  <section class="baba-home__favorites">
+    <div class="baba-home__section baba-home__frame">
+      <h2>Most loved</h2>
+      <ul class="baba-home__shelf">
+        {% for item in most_loved.products limit: 4 %}
+          <li>
+            <a href="{{ item.url }}">
+              <div class="baba-home__shelf-image">
+                {% if item.featured_image %}
+                  {{ item.featured_image | image_url: width: 740 | image_tag: widths: '240, 360, 540, 740', sizes: '(min-width: 800px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+                {% endif %}
+              </div>
+              <span class="baba-home__shelf-name">{{ item.title | escape }}</span>
+              <span>{{ item.price | money }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endif %}
+
+{% if testimonials_count > 0 %}
+  <section class="baba-home__section baba-home__frame">
+    <h2>Customer stories</h2>
+    <div class="baba-home__stories">
+      {% for block in testimonials %}
+        {% if block.settings.quote != blank and block.settings.author != blank %}
+          <figure class="baba-home__story" {{ block.shopify_attributes }}>
+            <blockquote><p>{{ block.settings.quote | escape }}</p></blockquote>
+            <figcaption>{{ block.settings.author | escape }}</figcaption>
+          </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Ritual homepage",
+  "class": "baba-home",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Ayurveda for daily rituals" },
+    { "type": "image_picker", "id": "hero_image", "label": "Featured kit hero image" },
+    { "type": "product", "id": "featured_kit", "label": "Featured ritual kit" },
+    { "type": "text", "id": "assurance_1", "label": "Assurance 1", "default": "150 years of family practice" },
+    { "type": "text", "id": "assurance_2", "label": "Assurance 2", "info": "Use only approved claims supported by evidence." },
+    { "type": "text", "id": "assurance_3", "label": "Assurance 3" },
+    { "type": "collection", "id": "most_loved", "label": "Most loved collection" }
+  ],
+  "blocks": [
+    {
+      "type": "ritual", "name": "Ritual", "limit": 3,
+      "settings": [
+        { "type": "text", "id": "category", "label": "Category" },
+        { "type": "text", "id": "title", "label": "Ritual name", "info": "Leave blank until the name is approved." },
+        { "type": "product", "id": "kit", "label": "Ritual kit" },
+        { "type": "image_picker", "id": "image", "label": "Ritual kit image override" },
+        { "type": "product_list", "id": "components", "label": "Products included", "limit": 12 },
+        { "type": "text", "id": "step_1", "label": "Step 1" },
+        { "type": "image_picker", "id": "illustration_1", "label": "Step 1 small illustration" },
+        { "type": "text", "id": "step_2", "label": "Step 2" },
+        { "type": "image_picker", "id": "illustration_2", "label": "Step 2 small illustration" },
+        { "type": "text", "id": "step_3", "label": "Step 3" },
+        { "type": "image_picker", "id": "illustration_3", "label": "Step 3 small illustration" },
+        { "type": "text", "id": "step_4", "label": "Step 4" },
+        { "type": "image_picker", "id": "illustration_4", "label": "Step 4 small illustration" },
+        { "type": "text", "id": "step_5", "label": "Step 5" },
+        { "type": "image_picker", "id": "illustration_5", "label": "Step 5 small illustration" }
+      ]
+    },
+    {
+      "type": "testimonial", "name": "Customer story", "limit": 6,
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Approved customer quote" },
+        { "type": "text", "id": "author", "label": "Approved attribution" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ritual homepage",
+      "blocks": [
+        { "type": "ritual", "settings": { "category": "Men" } },
+        { "type": "ritual", "settings": { "category": "Women" } },
+        { "type": "ritual", "settings": { "category": "Gut health" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

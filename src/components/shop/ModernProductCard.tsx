@@ -21,8 +21,8 @@ export function ModernProductCard({ product }: ModernProductCardProps) {
   const slot = imageSlots[product.imageSlot] || imageSlots.hero;
   const wishlisted = isWishlisted(product.id);
 
-  const handleAddToCart = () => {
-    addToCart(product, 1);
+  const handleAddToCart = async () => {
+    if (!(await addToCart(product, 1))) return;
     setIsAdded(true);
     setIsPopping(true);
     setTimeout(() => setIsPopping(false), 220);
@@ -47,7 +47,7 @@ export function ModernProductCard({ product }: ModernProductCardProps) {
       <div className="relative m-3 aspect-square overflow-hidden rounded-xl bg-[#F4F1EB]">
         {slot.src ? (
           <Image
-            src={slot.src}
+            src={product.image || slot.src!}
             alt={slot.alt}
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 28vw, (min-width: 640px) 45vw, 90vw"
@@ -99,7 +99,7 @@ export function ModernProductCard({ product }: ModernProductCardProps) {
 
           <button
             type="button"
-            onClick={handleAddToCart}
+            disabled={!product.available} onClick={handleAddToCart}
             className={`relative z-20 inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2 font-sans text-[13px] font-bold uppercase tracking-wider transition-all duration-200 ease-out active:scale-95 ${
               isPopping ? "scale-105" : "scale-100"
             } ${
@@ -114,7 +114,7 @@ export function ModernProductCard({ product }: ModernProductCardProps) {
                 Added
               </>
             ) : (
-              "Add to Cart"
+              product.available ? "Add to cart" : product.variantId ? "Sold out" : "Unavailable"
             )}
           </button>
         </div>

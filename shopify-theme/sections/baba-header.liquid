@@ -1,0 +1,54 @@
+<header class="baba-header">
+  <div class="baba-header__inner">
+    <a href="{{ routes.root_url }}" class="baba-header__logo" aria-label="{{ shop.name | escape }} home">
+      {% if settings.dark_logo != blank %}
+        {{ settings.dark_logo | image_url: width: 300 | image_tag: alt: '', loading: 'eager' }}
+      {% else %}
+        <img src="{{ 'baba-logo-v2-dark.png' | asset_url }}" alt="" width="1802" height="872">
+      {% endif %}
+    </a>
+    <nav class="baba-header__nav" aria-label="Main menu">
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          {% if link.links == blank %}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {% else %}
+            <details class="baba-header__submenu">
+              <summary>{{ link.title | escape }}</summary>
+              <ul>
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {% for child in link.links %}
+                  <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}">Home</a>
+        <a href="{{ routes.root_url }}#rituals">Rituals</a>
+        <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      {% endif %}
+    </nav>
+    <div class="baba-header__actions">
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" aria-label="Account">
+          {{ 'icon-account.svg' | inline_asset_content }}
+        </a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" aria-label="Bag, {{ cart.item_count }} items">
+        {{ 'icon-cart.svg' | inline_asset_content }}
+        {% if cart.item_count > 0 %}<span aria-hidden="true">{{ cart.item_count }}</span>{% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Baba header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu" }
+  ]
+}
+{% endschema %}

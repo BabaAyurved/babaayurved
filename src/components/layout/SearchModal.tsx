@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { Search, X, ArrowRight } from "lucide-react";
-import { featuredProducts } from "@/content/products";
+import { useCart } from "@/context/CartContext";
 import { rituals } from "@/content/rituals";
 
 type SearchModalProps = {
@@ -12,6 +12,7 @@ type SearchModalProps = {
 };
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
+  const {products:featuredProducts} = useCart();
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 

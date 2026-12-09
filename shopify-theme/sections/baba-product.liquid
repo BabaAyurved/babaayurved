@@ -1,0 +1,169 @@
+{{ 'baba-commerce.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign hero_media = variant.featured_media | default: product.featured_media
+  assign product_form_id = 'BabaProductForm-' | append: section.id
+  assign kit_products = product.metafields.custom.kit_products.value
+  assign faqs = product.metafields.custom.faqs.value
+-%}
+
+<section class="baba-commerce" aria-labelledby="BabaProductTitle-{{ section.id }}">
+  <a class="baba-commerce__back" href="{{ collection.url | default: routes.all_products_collection_url }}">‹ Back to shop</a>
+  <div class="baba-product">
+    <div class="baba-product__gallery">
+      {% if hero_media %}
+        <div class="baba-product__plate">
+          {% if hero_media.media_type == 'image' %}
+            {{ hero_media.preview_image | image_url: width: 1200 | image_tag: widths: '400, 640, 900, 1200', sizes: '(min-width: 780px) 48vw, 100vw' }}
+          {% else %}
+            {{ hero_media | media_tag: image_size: '900x', controls: true }}
+          {% endif %}
+        </div>
+        {% if product.media.size > 1 %}
+          <details class="baba-commerce__details">
+            <summary>More product media</summary>
+            <div class="baba-product__media-grid">
+              {% for media in product.media %}
+                {% unless media.id == hero_media.id %}
+                  <div class="baba-product__plate">
+                    {% if media.media_type == 'image' %}
+                      {{ media.preview_image | image_url: width: 700 | image_tag: widths: '360, 560, 700', loading: 'lazy' }}
+                    {% else %}
+                      {{ media | media_tag: image_size: '700x', controls: true }}
+                    {% endif %}
+                  </div>
+                {% endunless %}
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+      {% else %}
+        <div class="baba-product__plate baba-product__plate--empty">Product image unavailable</div>
+      {% endif %}
+    </div>
+
+    <div class="baba-product__info">
+      {% if product.type != blank %}
+        <p class="baba-commerce__eyebrow">{{ product.type | escape }}</p>
+      {% endif %}
+      <h1 id="BabaProductTitle-{{ section.id }}" class="baba-commerce__title">{{ product.title | escape }}</h1>
+
+      {% if variant %}
+        <p class="baba-product__price">
+          <span>{{ variant.price | money }}</span>
+          {% if variant.compare_at_price > variant.price %}
+            <s>{{ variant.compare_at_price | money }}</s>
+          {% endif %}
+        </p>
+      {% endif %}
+
+      {% if product.description != blank %}
+        <div class="baba-product__description">{{ product.description }}</div>
+      {% endif %}
+
+      {% unless product.has_only_default_variant %}
+        <details class="baba-commerce__details baba-product__variant-picker" id="BabaVariant-{{ section.id }}">
+          <summary>{% if variant %}Option · {{ variant.title | escape }}{% else %}Choose an option{% endif %}</summary>
+          <ul>
+            {% for option in product.variants %}
+              <li>
+                <a href="{{ option.url }}#BabaVariant-{{ section.id }}"{% if option.id == variant.id %} aria-current="true"{% endif %}>
+                  {{ option.title | escape }} · {{ option.price | money }}{% unless option.available %} · Sold out{% endunless %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endunless %}
+
+      {% if variant.available and variant.requires_selling_plan == false %}
+        {% form 'product', product, id: product_form_id, class: 'baba-product__purchase', return_to: routes.cart_url %}
+          {{ form.errors | default_errors }}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <label for="BabaQuantity-{{ section.id }}">Quantity</label>
+          <div class="baba-commerce__controls">
+            <input id="BabaQuantity-{{ section.id }}" name="quantity" type="number" inputmode="numeric"
+              value="{{ variant.quantity_rule.min | default: 1 }}" min="{{ variant.quantity_rule.min | default: 1 }}"
+              step="{{ variant.quantity_rule.increment | default: 1 }}"{% if variant.quantity_rule.max %} max="{{ variant.quantity_rule.max }}"{% endif %} required>
+            <button type="submit" class="baba-commerce__button">Add to bag</button>
+          </div>
+          {% if section.settings.show_dynamic_checkout %}
+            {{ form | payment_button }}
+          {% endif %}
+        {% endform %}
+      {% elsif variant.available and product.requires_selling_plan %}
+        <p class="baba-product__availability">This product requires a purchase plan and is currently unavailable online.</p>
+      {% else %}
+        <p class="baba-product__availability">{% if variant %}Sold out{% else %}Currently unavailable{% endif %}</p>
+      {% endif %}
+
+      {% if kit_products != blank %}
+        <details class="baba-commerce__details" open>
+          <summary>Inside the kit</summary>
+          <ul class="baba-product__kit">
+            {% for item in kit_products %}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if faqs != blank or section.blocks.size > 0 %}
+    <div class="baba-product__details-grid">
+      {% if faqs != blank %}
+        <div>
+          <h2 class="baba-commerce__subtitle">Frequently asked questions</h2>
+          {% for faq in faqs %}
+            {% if faq.question != blank and faq.answer != blank %}
+              <details class="baba-commerce__details">
+                <summary>{{ faq.question.value | escape }}</summary>
+                <div>{{ faq.answer | metafield_tag }}</div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'faq' %}
+            {% if block.settings.question != blank and block.settings.answer != blank %}
+              <details class="baba-commerce__details" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question | escape }}</summary>
+                <div>{{ block.settings.answer }}</div>
+              </details>
+            {% endif %}
+          {% when '@app' %}
+            {% render block %}
+        {% endcase %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Baba product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show accelerated checkout",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}

@@ -299,7 +299,8 @@ function ProductPage({
   /** AnimatePresence mode="popLayout" clones its child with a ref and needs it to reach a DOM node: without it the exiting page stays in flow and the shelf sits a screen lower until it unmounts. */
   ref?: Ref<HTMLElement>;
 }) {
-  const p = item.source;
+  const {products,busy} = useCart();
+  const p = products.find(product=>product.id===item.source.id) ?? item.source;
   // Rotate through the catalogue starting just after the open item, instead of always
   // slicing the same static first four — so suggestions actually vary by what's open.
   const openIndex = shelfItems.findIndex((i) => i.source.id === item.source.id);
@@ -467,13 +468,13 @@ function ProductPage({
             <button
               type="button"
               onClick={add}
-              aria-disabled={added}
+              disabled={busy || !p.available || added}
               className={cn(
                 "h-12 flex-1 rounded-xl font-sans text-[14px] font-semibold uppercase tracking-wider text-[#FAF6F0] shadow-md transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3E240C]",
                 added ? "bg-brand-leaf-green" : "bg-[#3E240C] hover:bg-[#2A1808]",
               )}
             >
-              <span aria-live="polite">{added ? "Added to Ritual Bag" : `Add to Cart · ₹${p.indicativePrice * qty}`}</span>
+              <span aria-live="polite">{!p.available ? (p.variantId ? "Sold out" : "Currently unavailable") : added ? "Adding…" : `Add to Cart · ₹${p.indicativePrice * qty}`}</span>
             </button>
           </div>
 

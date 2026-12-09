@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "home": {
+      "type": "baba-home",
+      "blocks": {
+        "men": { "type": "ritual", "settings": { "category": "Men" } },
+        "women": { "type": "ritual", "settings": { "category": "Women" } },
+        "gut": { "type": "ritual", "settings": { "category": "Gut health" } }
+      },
+      "block_order": ["men", "women", "gut"]
+    }
+  },
+  "order": ["home"]
+}

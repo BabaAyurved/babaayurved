@@ -1,0 +1,31 @@
+<footer class="baba-footer">
+  <div class="baba-footer__inner">
+    <a href="{{ routes.root_url }}" class="baba-footer__logo" aria-label="{{ shop.name | escape }} home">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 320 | image_tag: alt: '', loading: 'lazy' }}
+      {% else %}
+        <img src="{{ 'baba-logo-v2-primary.png' | asset_url }}" alt="" width="1802" height="872" loading="lazy">
+      {% endif %}
+    </a>
+    {% if section.settings.menu != blank or shop.policies.size > 0 %}
+      <nav aria-label="Footer">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+        {% for policy in shop.policies %}
+          <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Baba footer",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Footer menu" }
+  ]
+}
+{% endschema %}

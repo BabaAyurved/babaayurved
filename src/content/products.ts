@@ -19,15 +19,18 @@ export type ProductForm =
   | "Rasayana (Elixir)";
 
 export type Product = {
+  available?: boolean;
+  variantId?: string;
+  image?: string;
   id: string;
   name: string;
   sanskritName: string;
   category: "single-herbs" | "classical-formulations" | "pak-avaleh" | "oils";
-  form: ProductForm;
+  form: ProductForm | "";
   /** Classical scripture attribution */
   classicalReference: string;
   /** Ritual timing / placement */
-  ritualTiming: "Morning (Dinacharya)" | "Evening (Ratricharya)" | "Seasonal (Ritucharya)" | "Daily Practice";
+  ritualTiming: "" | "Morning (Dinacharya)" | "Evening (Ratricharya)" | "Seasonal (Ritucharya)" | "Daily Practice";
   /** Sensory description of the herb/preparation, never disease claims */
   description: string;
   /** Key botanical constituent or ingredients */

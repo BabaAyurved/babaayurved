@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
-import { ProofList } from "@/components/ui/ProofList";
+import { catalog } from "@/lib/shopify";
+import { ModernProductCard } from "@/components/shop/ModernProductCard";
 import { Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { categories } from "@/content/categories";
@@ -37,6 +38,7 @@ async function CategoryContent({ params }: { params: PageProps<"/shop/[category]
   const { category: id } = await params;
   const category = categoryById(id);
   if (!category) notFound();
+  const products = (await catalog()).filter(p=>p.category===id || id==="all" || (id==="best-sellers" && p.isBestSeller) || (id==="new-arrivals" && p.isNewArrival));
 
   return (
     <Section spacing="none" className="pb-20 pt-8 md:pb-32 md:pt-14" aria-labelledby="category-heading">
@@ -55,13 +57,7 @@ async function CategoryContent({ params }: { params: PageProps<"/shop/[category]
           <Text className="max-w-measure">{category.description}</Text>
         </div>
 
-        <ProofList
-          className="max-w-2xl"
-          items={[
-            { label: "Products in this category", value: "Pending catalogue data" },
-            { label: "Filters and search", value: "To be built with the catalogue" },
-          ]}
-        />
+        {products.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{products.map(product=><ModernProductCard key={product.id} product={product} />)}</div> : <p>No products in this collection yet.</p>}
       </Container>
     </Section>
   );

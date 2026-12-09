@@ -1,128 +1,129 @@
 "use client";
-
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import type { Product } from "@/content/products";
 
-export type CartItem = {
-  product: Product;
-  quantity: number;
-};
+export type CartItem = { lineId: string; product: Product; quantity: number };
+type Snapshot = { items: CartItem[]; subtotal: number; totalCount: number };
+const empty: Snapshot = { items: [], subtotal: 0, totalCount: 0 };
 
-type CartContextType = {
-  items: CartItem[];
-  isOpen: boolean;
-  totalCount: number;
-  subtotal: number;
-  lastAddedItem: Product | null;
-  openCart: () => void;
-  closeCart: () => void;
-  addToCart: (product: Product, quantity?: number) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  clearCart: () => void;
-};
-
-const CartContext = createContext<CartContextType | null>(null);
-
-const STORAGE_KEY = "baba_ayurved_cart_v1";
-
-export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
-  const [lastAddedItem, setLastAddedItem] = useState<Product | null>(null);
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  // Load from local storage on mount
+function useShopCart() {
+  const [cart, setCart] = useState(empty);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<
+    "loading" | "ready" | "error"
+  >("loading");
+  const [isOpen, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const pending = useRef(false);
+  const revision = useRef(0);
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setItems(JSON.parse(stored));
-      }
-    } catch {
-      // Ignore local storage parse errors
-    }
-    setIsInitialized(true);
-  }, []);
-
-  // Save to local storage when items change
-  useEffect(() => {
-    if (isInitialized) {
+    const controller = new AbortController();
+    const options = { signal: controller.signal, cache: "no-store" as const };
+    fetch("/api/catalog", options)
+      .then(async (r) => {
+        if (!r.ok) throw new Error();
+        setProducts(await r.json());
+        setCatalogStatus("ready");
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalogStatus("error");
+      });
+    const refresh = async () => {
+      const version = revision.current;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        const r = await fetch("/api/cart", options);
+        if (!r.ok) throw new Error();
+        const data = await r.json();
+        if (!pending.current && revision.current === version) setCart(data);
       } catch {
-        // Ignore quota/storage errors
+        if (!controller.signal.aborted)
+          setMessage("Your cart could not be loaded. Refresh to try again.");
       }
+    };
+    void refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  async function change(body: Record<string, unknown>) {
+    if (pending.current) return false;
+    pending.current = true;
+    revision.current++;
+    setBusy(true);
+    setOpen(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not update cart.");
+      setCart(data);
+      setMessage(data.message ?? "");
+      return !data.message;
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Could not update cart.",
+      );
+      return false;
+    } finally {
+      pending.current = false;
+      setBusy(false);
+      revision.current++;
     }
-  }, [items, isInitialized]);
-
-  const addToCart = (product: Product, quantity = 1) => {
-    setItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      }
-      return [...prev, { product, quantity }];
-    });
-    setLastAddedItem(product);
-    setIsOpen(true);
-  };
-
-  const removeFromCart = (productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
-  };
-
-  const updateQuantity = (productId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(productId);
-      return;
-    }
-    setItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
-    );
-  };
-
-  const clearCart = () => {
-    setItems([]);
-  };
-
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.product.indicativePrice * item.quantity,
-    0
-  );
-
-  return (
-    <CartContext.Provider
-      value={{
-        items,
-        isOpen,
-        totalCount,
-        subtotal,
-        lastAddedItem,
-        openCart: () => setIsOpen(true),
-        closeCart: () => setIsOpen(false),
-        addToCart,
-        removeFromCart,
-        updateQuantity,
-        clearCart,
-      }}
-    >
-      {children}
-    </CartContext.Provider>
-  );
-}
-
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error("useCart must be used within a CartProvider");
   }
-  return context;
+  async function addToCart(product: Product, quantity = 1) {
+    const live = product.variantId
+      ? product
+      : products.find((item) => item.id === product.id);
+    if (!live?.available) {
+      setOpen(true);
+      setMessage(
+        live
+          ? "This product is sold out."
+          : "This product is currently unavailable.",
+      );
+      return false;
+    }
+    return change({ action: "add", variantId: live.variantId, quantity });
+  }
+  const closeCart = useCallback(() => setOpen(false), []);
+  return {
+    ...cart,
+    products,
+    catalogStatus,
+    isOpen,
+    busy,
+    message,
+    closeCart,
+    openCart: () => setOpen(true),
+    addToCart,
+    removeFromCart: (lineId: string) =>
+      change({ action: "set", lineId, quantity: 0 }),
+    updateQuantity: (lineId: string, quantity: number) =>
+      change({ action: "set", lineId, quantity }),
+  };
+}
+const Context = createContext<ReturnType<typeof useShopCart> | null>(null);
+export function CartProvider({ children }: { children: ReactNode }) {
+  const value = useShopCart();
+  return <Context.Provider value={value}>{children}</Context.Provider>;
+}
+export function useCart() {
+  const ctx = useContext(Context);
+  if (!ctx) throw new Error("Cart provider missing");
+  return ctx;
 }

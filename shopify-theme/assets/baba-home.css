@@ -1,0 +1,435 @@
+.baba-home__frame {
+  width: min(100% - clamp(2rem, 8vw, 7rem), 78rem);
+  margin-inline: auto;
+}
+
+.baba-home__hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(29rem, 77svh, 56rem);
+  overflow: hidden;
+  background: var(--baba-brown);
+  color: var(--baba-ivory);
+}
+
+.baba-home__hero-image,
+.baba-home__hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.baba-home__hero-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 74% center;
+}
+
+.baba-home__hero::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(20, 11, 5, .89), rgba(20, 11, 5, .6) 38%, rgba(20, 11, 5, .06) 80%);
+}
+
+.baba-home__hero-inner {
+  padding-block: 3rem;
+}
+
+.baba-home__hero-copy {
+  max-width: 38rem;
+}
+
+.baba-home h1,
+.baba-home h2,
+.baba-home h3,
+.baba-home__shelf-name,
+.baba-home__story blockquote {
+  font-family: var(--baba-heading);
+  line-height: 1;
+}
+
+.baba-home h1 {
+  color: inherit;
+  font-size: clamp(3.25rem, 8vw, 7rem);
+  font-weight: 600;
+  margin: .5rem 0 1.25rem;
+  text-wrap: balance;
+}
+
+.baba-home h2 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  text-align: center;
+  margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+}
+
+.baba-home h3 {
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  margin: 0;
+}
+
+.baba-home__label {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.baba-home__kit-title {
+  margin: 0 0 1rem;
+  font-size: clamp(.9rem, 1.9vw, 1.15rem);
+}
+
+.baba-home__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  width: fit-content;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--baba-leaf);
+  color: white;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+
+.baba-home__button:hover {
+  background: var(--baba-brown);
+}
+
+.baba-home__hero .baba-home__button {
+  background: var(--baba-ivory);
+  color: var(--baba-brown);
+}
+
+.baba-home__hero .baba-home__button:hover {
+  background: var(--baba-sand);
+}
+
+.baba-home__hero-link {
+  display: block;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: .75rem;
+  padding-block: .6rem;
+  color: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+.baba-home__assurance {
+  position: relative;
+  overflow: hidden;
+  background: var(--baba-leaf);
+  color: var(--baba-ivory);
+}
+
+.baba-home__assurance-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: baba-home-marquee 28s linear infinite;
+}
+
+.baba-home__assurance-group {
+  display: flex;
+  flex: 1 0 50%;
+  justify-content: space-around;
+  align-items: center;
+  gap: clamp(2rem, 10vw, 8rem);
+  padding: .75rem 2rem;
+  white-space: nowrap;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.baba-home__assurance-group span::before {
+  content: "✦";
+  margin-right: .7em;
+  color: var(--baba-sand);
+}
+
+.baba-home__marquee-toggle {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-end: .75rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  transform: translateY(-50%);
+  appearance: none;
+  border: 1px solid var(--baba-ivory);
+  border-radius: .2rem;
+  background: var(--baba-leaf);
+  color: var(--baba-ivory);
+  cursor: pointer;
+}
+
+.baba-home__marquee-toggle::before {
+  content: "Ⅱ";
+  display: block;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.baba-home__marquee-toggle:checked::before {
+  content: "▶";
+  font-size: .65rem;
+}
+
+.baba-home__marquee-toggle:checked + .baba-home__assurance-track {
+  width: calc(100% - 2.75rem);
+  min-width: 0;
+  animation: none;
+}
+
+.baba-home__marquee-toggle:checked + .baba-home__assurance-track [aria-hidden] {
+  display: none;
+}
+
+.baba-home__marquee-toggle:checked + .baba-home__assurance-track .baba-home__assurance-group {
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  white-space: normal;
+}
+
+@keyframes baba-home-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.baba-home__section {
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+  scroll-margin-top: 5rem;
+}
+
+.baba-home__ritual-grid,
+.baba-home__stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.75vw, 2rem);
+}
+
+.baba-home__ritual,
+.baba-home__story {
+  overflow: hidden;
+  border: 1px solid var(--baba-sand);
+  border-radius: 1.55rem;
+  background: var(--baba-ivory);
+}
+
+.baba-home__ritual-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--baba-sand);
+}
+
+.baba-home__ritual-copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .75rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.baba-home__ritual-copy p {
+  margin: 0;
+}
+
+.baba-home__components {
+  font-size: .86rem;
+}
+
+.baba-home__components summary {
+  width: fit-content;
+  padding-block: .4rem;
+  color: var(--baba-leaf);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.baba-home__components ul {
+  margin: .2rem 0 .45rem;
+  padding-inline-start: 1.25rem;
+}
+
+.baba-home__components a {
+  color: inherit;
+}
+
+.baba-home__steps {
+  display: grid;
+  align-self: stretch;
+  justify-self: stretch;
+  gap: .4rem;
+  margin: 0;
+  padding: .3rem 0;
+  list-style-type: decimal;
+  list-style-position: inside;
+  font-size: .83rem;
+}
+
+.baba-home__steps li {
+  padding: .45rem .6rem;
+  border-radius: .5rem;
+  background: color-mix(in srgb, var(--baba-sand) 48%, transparent);
+}
+
+.baba-home__steps li::marker {
+  color: var(--baba-leaf);
+  font-weight: 700;
+}
+
+.baba-home__step-icon {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-inline-end: .25rem;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+.baba-home__favorites {
+  background: var(--baba-ivory);
+  border-block: 1px solid var(--baba-sand);
+}
+
+.baba-home__shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baba-home__shelf a {
+  display: grid;
+  gap: .4rem;
+  color: var(--baba-brown);
+  font-size: .86rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.baba-home__shelf a:hover .baba-home__shelf-name {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.baba-home__shelf-image {
+  display: grid;
+  align-items: end;
+  aspect-ratio: 1;
+  border-radius: 1rem 1rem 0 0;
+  border-bottom: .45rem solid var(--baba-brown);
+  background: var(--baba-sand);
+}
+
+.baba-home__shelf-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.baba-home__shelf-name {
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+}
+
+.baba-home__story {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.baba-home__story blockquote {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.baba-home__story blockquote p {
+  margin: 0;
+}
+
+.baba-home__story figcaption {
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.baba-home__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 799px) {
+  .baba-home__hero {
+    align-items: end;
+  }
+
+  .baba-home__hero-image {
+    object-position: 64% center;
+  }
+
+  .baba-home__hero::before {
+    background: linear-gradient(0deg, rgba(20, 11, 5, .96), rgba(20, 11, 5, .54) 40%, transparent 79%);
+  }
+
+  .baba-home__ritual-grid,
+  .baba-home__stories {
+    grid-template-columns: 1fr;
+  }
+
+  .baba-home__shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baba-home__marquee-toggle,
+  .baba-home__assurance-group[aria-hidden] {
+    display: none;
+  }
+
+  .baba-home__assurance-track {
+    width: 100%;
+    min-width: 0;
+    animation: none;
+  }
+
+  .baba-home__assurance-group {
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .baba-home__ritual {
+      animation: baba-kit-appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    @keyframes baba-kit-appear {
+      from { opacity: 0.65; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}

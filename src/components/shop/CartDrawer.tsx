@@ -8,7 +8,7 @@ import { useCart } from "@/context/CartContext";
 import { imageSlots } from "@/content/assets";
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalCount } =
+  const { items, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalCount, message, busy } =
     useCart();
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -48,6 +48,7 @@ export function CartDrawer() {
         ref={drawerRef}
         className="relative z-10 flex h-full w-full max-w-md flex-col bg-brand-off-white text-brand-primary shadow-2xl transition-transform duration-300 animate-in slide-in-from-right"
       >
+        {message && <p role="status" className="p-4">{message}</p>}
         {/* Header */}
         <div className="flex items-center justify-between border-b border-solid border-brand-sand/60 bg-brand-ivory/80 px-6 py-5 backdrop-blur-xs">
           <div className="flex items-center gap-3">
@@ -93,18 +94,18 @@ export function CartDrawer() {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              {items.map(({ product, quantity }) => {
+              {items.map(({ product, quantity, lineId }) => {
                 const slot = imageSlots[product.imageSlot] || imageSlots.hero;
                 return (
                   <div
-                    key={product.id}
+                    key={lineId}
                     className="flex gap-4 rounded-xl border border-solid border-brand-sand/60 bg-white p-3.5 shadow-2xs transition-shadow hover:shadow-xs"
                   >
                     {/* Thumbnail Image */}
                     <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-brand-cream">
                       {slot.src && (
                         <Image
-                          src={slot.src}
+                          src={product.image || slot.src!}
                           alt={product.name}
                           fill
                           className="object-cover"
@@ -122,7 +123,7 @@ export function CartDrawer() {
                           </h4>
                           <button
                             type="button"
-                            onClick={() => removeFromCart(product.id)}
+                            disabled={busy} onClick={() => removeFromCart(lineId)}
                             className="text-brand-primary/58 transition-colors hover:text-red-700 p-0.5"
                             aria-label={`Remove ${product.name}`}
                           >
@@ -139,7 +140,7 @@ export function CartDrawer() {
                         <div className="flex items-center rounded-lg border border-brand-sand bg-brand-off-white">
                           <button
                             type="button"
-                            onClick={() => updateQuantity(product.id, quantity - 1)}
+                            disabled={busy} onClick={() => updateQuantity(lineId, quantity - 1)}
                             className="p-1 text-brand-primary transition-colors hover:bg-brand-sand/40"
                             aria-label="Decrease quantity"
                           >
@@ -150,7 +151,7 @@ export function CartDrawer() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => updateQuantity(product.id, quantity + 1)}
+                            disabled={busy} onClick={() => updateQuantity(lineId, quantity + 1)}
                             className="p-1 text-brand-primary transition-colors hover:bg-brand-sand/40"
                             aria-label="Increase quantity"
                           >
@@ -184,11 +185,11 @@ export function CartDrawer() {
             </div>
 
             <p className="mb-4 font-sans text-[13px] text-brand-leaf-green">
-              <span>Complimentary shipping &amp; Vaidya-verified packaging included.</span>
+              <span>Shipping and taxes are calculated at checkout.</span>
             </p>
 
             <Link
-              href="/checkout"
+              href="/checkout" aria-disabled={busy} style={busy ? { pointerEvents: "none" } : undefined}
               onClick={closeCart}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary py-3.5 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ivory shadow-md transition-all hover:bg-brand-primary/95 hover:shadow-lg active:scale-[0.99]"
             >

@@ -1,0 +1,159 @@
+.baba-commerce {
+  --commerce-brown: var(--baba-brown);
+  --commerce-green: var(--baba-leaf);
+  --commerce-ivory: var(--baba-ivory);
+  --commerce-sand: var(--baba-sand);
+  width: min(100% - 2 * var(--page-margin), 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  color: var(--commerce-brown);
+}
+
+.baba-commerce a { color: inherit; }
+.baba-commerce :focus-visible { outline: 2px solid var(--commerce-green); outline-offset: 3px; }
+.baba-commerce__back { display: inline-block; margin-block-end: 1.5rem; }
+.baba-commerce__title, .baba-commerce__subtitle { margin: 0; line-height: 1.05; }
+.baba-commerce__title { font-size: clamp(2.4rem, 5.5vw, 4rem); }
+.baba-commerce__subtitle { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+
+.baba-commerce__eyebrow {
+  margin: 0 0 .4rem;
+  color: var(--commerce-green);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.baba-commerce .baba-commerce__button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  justify-content: center;
+  align-items: center;
+  padding: .65rem 1.25rem;
+  border: 1px solid var(--commerce-brown);
+  border-radius: .55rem;
+  background: var(--commerce-brown);
+  color: var(--commerce-ivory);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.baba-commerce .baba-commerce__button--outline { background: transparent; color: var(--commerce-brown); }
+.baba-commerce .baba-commerce__button:hover { background: var(--commerce-green); color: var(--commerce-ivory); }
+
+.baba-commerce__controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+.baba-commerce__controls .baba-commerce__button { flex: 1 0 auto; }
+.baba-commerce input[type="number"] {
+  width: 4.5rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--commerce-brown);
+  border-radius: .55rem;
+  padding: .5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.baba-commerce__details { border-block-start: 1px solid var(--commerce-sand); }
+.baba-commerce__details:last-child { border-block-end: 1px solid var(--commerce-sand); }
+.baba-commerce__details summary { padding-block: 1rem; font-weight: 600; cursor: pointer; }
+.baba-commerce__details > div { padding-block-end: 1rem; }
+.baba-commerce__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.baba-product {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.baba-product__gallery, .baba-product__info { min-width: 0; }
+.baba-product__plate, .baba-collection__image, .baba-cart__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--commerce-sand);
+}
+
+.baba-product__plate :is(img, video, iframe, model-viewer),
+.baba-collection__image img, .baba-cart__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.baba-product__plate--empty { text-align: center; padding: 1rem; }
+.baba-product__gallery > details, .baba-product__info > details { margin-block-start: 1.25rem; }
+.baba-product__media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.baba-product__price { display: flex; align-items: baseline; gap: .75rem; font-size: 1.35rem; font-weight: 600; }
+.baba-product__price s { font-size: .95rem; font-weight: 400; }
+.baba-product__description { max-width: 55ch; }
+.baba-product__variant-picker ul { display: grid; gap: .75rem; margin: 0 0 1rem; padding-inline-start: 1.2rem; }
+.baba-product__variant-picker [aria-current] { font-weight: 600; }
+.baba-product__purchase { display: grid; gap: .5rem; margin-block: 1rem; }
+.baba-product__purchase label { font-size: .85rem; font-weight: 600; }
+.baba-product__availability { padding-block: .75rem; font-weight: 600; }
+.baba-product__kit { margin-block-start: 0; }
+.baba-product__details-grid { display: grid; max-width: 50rem; gap: 1rem; margin-block-start: clamp(2rem, 7vw, 5rem); }
+.baba-product__details-grid h2 { margin-block-end: 1rem; }
+
+.baba-collection__description { max-width: 62ch; }
+.baba-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.5vw, 2rem);
+  margin-block: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.baba-collection__card { display: block; text-decoration: none; }
+.baba-collection__card:hover h2 { text-decoration: underline; }
+.baba-collection__card h2 { margin: .85rem 0 .35rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.08; }
+.baba-collection__card p { margin: 0 0 .35rem; }
+.baba-collection__pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+.baba-cart__lines { margin-block: 1.75rem; padding: 0; list-style: none; }
+.baba-cart__line {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .75rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--commerce-sand);
+}
+.baba-cart__line:last-child { border-block-end: 1px solid var(--commerce-sand); }
+.baba-cart__line p { margin-block: .35rem; }
+.baba-cart__name { font-weight: 600; text-decoration: none; }
+.baba-cart__name:hover { text-decoration: underline; }
+.baba-cart__quantity { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; font-size: .85rem; }
+.baba-cart__line-price { grid-column: 3; grid-row: 1; display: grid; gap: .35rem; text-align: end; }
+.baba-cart__summary { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 1.5rem; }
+.baba-cart__total { flex: 1 1 18rem; max-width: 25rem; margin-inline-start: auto; }
+.baba-cart__total p { display: flex; justify-content: space-between; gap: .75rem; margin: 0 0 .75rem; }
+.baba-cart__total .baba-cart__note { justify-content: flex-end; font-size: .9rem; }
+.baba-cart__total .baba-commerce__button { width: 100%; }
+
+@media (min-width: 780px) {
+  .baba-product { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .baba-cart__line { grid-template-columns: 5rem minmax(0, 1fr) minmax(9rem, auto) 8rem; }
+  .baba-cart__quantity { grid-column: 3; }
+  .baba-cart__line-price { grid-column: 4; }
+}
+
+@media (min-width: 1050px) {
+  .baba-collection__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

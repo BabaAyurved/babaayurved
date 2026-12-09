@@ -1,0 +1,40 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Baba Ayurved",
+    "theme_version": "0.1.0",
+    "theme_author": "Baba Ayurved",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo on light backgrounds" },
+      { "type": "image_picker", "id": "dark_logo", "label": "Logo on dark backgrounds" },
+      { "type": "font_picker", "id": "type_heading_font", "default": "cormorant_garamond_n4", "label": "Headings" },
+      { "type": "font_picker", "id": "type_primary_font", "default": "montserrat_n4", "label": "Body" },
+      { "type": "color", "id": "background_color", "default": "#F4EADD", "label": "Ivory" },
+      { "type": "color", "id": "foreground_color", "default": "#5C2E06", "label": "Brown" },
+      { "type": "color", "id": "leaf_color", "default": "#5C5E27", "label": "Leaf green" },
+      { "type": "color", "id": "sand_color", "default": "#E6D3BA", "label": "Sand" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "select", "id": "max_page_width", "label": "Content width", "default": "90rem", "options": [
+        { "value": "90rem", "label": "Standard" },
+        { "value": "110rem", "label": "Wide" }
+      ] },
+      { "type": "range", "id": "min_page_margin", "label": "Page margin", "min": 12, "max": 48, "step": 2, "default": 24, "unit": "px" },
+      { "type": "range", "id": "input_corner_radius", "label": "Input corner radius", "min": 0, "max": 20, "step": 1, "default": 6, "unit": "px" }
+    ]
+  },
+  {
+    "name": "Preview",
+    "settings": [
+      { "type": "checkbox", "id": "preview_noindex", "label": "Prevent search indexing during preview", "default": true }
+    ]
+  }
+]

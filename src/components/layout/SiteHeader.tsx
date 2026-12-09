@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User, ShoppingBag, Heart, ChevronDown } from "lucide-react";
@@ -29,6 +30,8 @@ function subscribeToScroll(onChange: () => void) {
  * past that bar, then slides in and stays: the menu and cart are reachable for the whole page.
  */
 export function SiteHeader() {
+  const {data: session} = useSession();
+  const firstName = session?.user?.name?.split(" ")[0];
   const pathname = usePathname();
   const { totalCount, openCart } = useCart();
   const { totalCount: wishlistCount } = useWishlist();
@@ -158,10 +161,10 @@ export function SiteHeader() {
           <Link
             href="/account"
             style={{ backgroundColor: "#FFFFFF", color: "#0A0D11" }}
-            className="hidden h-10 w-10 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md md:flex"
+            className="hidden h-10 min-w-10 gap-2 px-3 items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 shadow-md md:flex"
             aria-label="Account profile"
           >
-            <User className="h-4 w-4" />
+            <User className="h-4 w-4" />{firstName && <span>Hi, {firstName}</span>}
           </Link>
 
           <Link

@@ -1,0 +1,93 @@
+{{ 'baba-commerce.css' | asset_url | stylesheet_tag }}
+
+<section class="baba-commerce" aria-labelledby="BabaCartTitle-{{ section.id }}">
+  <h1 id="BabaCartTitle-{{ section.id }}" class="baba-commerce__title">Your ritual bag</h1>
+
+  {% if cart.empty? %}
+    <p>Your bag is empty.</p>
+    <a class="baba-commerce__button" href="{{ routes.all_products_collection_url }}">Explore the shop</a>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" class="baba-cart">
+      <ul class="baba-cart__lines">
+        {% for item in cart.items %}
+          <li class="baba-cart__line">
+            <a class="baba-cart__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% if item.image %}
+                {{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {% endif %}
+            </a>
+            <div>
+              <a href="{{ item.url }}" class="baba-cart__name">{{ item.product.title | escape }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p>{{ item.variant.title | escape }}</p>
+              {% endunless %}
+              {% if item.selling_plan_allocation %}
+                <p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+              {% endif %}
+              {% if item.item_components.size > 0 %}
+                <ul>
+                  {% for component in item.item_components %}
+                    <li>{{ component.quantity }} × {{ component.title | escape }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% for discount in item.line_level_discount_allocations %}
+                <p>{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>
+              {% endfor %}
+              {% if item.error_message != blank %}
+                <p>{{ item.error_message | escape }}</p>
+              {% endif %}
+            </div>
+            <div class="baba-cart__quantity">
+              {% if item.instructions.can_update_quantity == false %}
+                <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                <span>Qty {{ item.quantity }}</span>
+              {% else %}
+                <label for="BabaCartQuantity-{{ section.id }}-{{ forloop.index }}">Quantity <span class="baba-commerce__sr-only">for {{ item.title | escape }}</span></label>
+                <input id="BabaCartQuantity-{{ section.id }}-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" required>
+              {% endif %}
+              {% unless item.instructions.can_remove == false %}
+                <a href="{{ item.url_to_remove }}">Remove<span class="baba-commerce__sr-only"> {{ item.title | escape }}</span></a>
+              {% endunless %}
+            </div>
+            <div class="baba-cart__line-price">
+              {% if item.original_line_price > item.final_line_price %}
+                <s>{{ item.original_line_price | money }}</s>
+              {% endif %}
+              <span>{{ item.final_line_price | money }}</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="baba-cart__summary">
+        <button class="baba-commerce__button baba-commerce__button--outline" type="submit" name="update">Update bag</button>
+        <div class="baba-cart__total">
+          {% for discount in cart.cart_level_discount_applications %}
+            <p>{{ discount.title | escape }} <span>−{{ discount.total_allocated_amount | money }}</span></p>
+          {% endfor %}
+          <p><strong>Subtotal</strong> <strong>{{ cart.total_price | money_with_currency }}</strong></p>
+          {% if section.settings.free_shipping_message and cart.requires_shipping %}
+            <p class="baba-cart__note">Free shipping</p>
+          {% endif %}
+          <button class="baba-commerce__button" type="submit" name="checkout">Checkout</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Baba ritual bag",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "free_shipping_message",
+      "label": "Show free shipping",
+      "info": "Enable once free shipping rates are configured in Shopify.",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

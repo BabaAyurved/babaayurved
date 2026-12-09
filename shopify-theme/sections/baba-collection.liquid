@@ -1,0 +1,41 @@
+{{ 'baba-commerce.css' | asset_url | stylesheet_tag }}
+
+<section class="baba-commerce" aria-labelledby="BabaCollectionTitle-{{ section.id }}">
+  <h1 id="BabaCollectionTitle-{{ section.id }}" class="baba-commerce__title">{{ collection.title | escape }}</h1>
+  {% if collection.description != blank %}
+    <div class="baba-collection__description">{{ collection.description }}</div>
+  {% endif %}
+
+  {% paginate collection.products by 24 %}
+    {% if collection.products.size > 0 %}
+      <ul class="baba-collection__grid">
+        {% for item in collection.products %}
+          <li>
+            <a class="baba-collection__card" href="{{ item.url }}">
+              <div class="baba-collection__image">
+                {% if item.featured_image %}
+                  {{ item.featured_image | image_url: width: 720 | image_tag: widths: '250, 400, 560, 720', sizes: '(min-width: 1050px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+                {% endif %}
+              </div>
+              <h2>{{ item.title | escape }}</h2>
+              <p>{% if item.price_varies %}From {% endif %}{{ item.price | money }}</p>
+              {% unless item.available %}<p class="baba-commerce__eyebrow">Sold out</p>{% endunless %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if paginate.pages > 1 %}
+        <nav class="baba-collection__pagination" aria-label="Collection pages">{{ paginate | default_pagination }}</nav>
+      {% endif %}
+    {% else %}
+      <p>There are no products in this collection yet.</p>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Baba collection",
+  "settings": []
+}
+{% endschema %}

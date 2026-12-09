@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "baba-cart" } },
+  "order": ["main"]
+}
