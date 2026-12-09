@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -21,16 +21,16 @@ export function SignInPage({ customerApiEnabled, localPreview }: SignInPageProps
   const [failed, setFailed] = useState(false);
   const orderLogin = params.get("orders") === "1";
 
-  async function continueWithEmail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function startSignIn(email?: string) {
+
     if (pending) return;
-    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+
     setFailed(false);
     setPending(true);
     try {
       const result = await signIn("shopify", {
         callbackUrl: orderLogin ? "/account/orders" : "/account",
-      }, { login_hint: email });
+      }, email ? { login_hint: email } : undefined);
       if (result?.error) setFailed(true);
     } catch {
       setFailed(true);
@@ -51,13 +51,16 @@ export function SignInPage({ customerApiEnabled, localPreview }: SignInPageProps
               {orderLogin ? "Sign in to view orders" : "Sign in to your account"}
             </h1>
             <p className="mt-3 text-sm leading-relaxed">
-              {customerApiEnabled ? "Enter your email to continue with a one-time code." : localPreview ? "Local preview. Customer sign-in is available on the live Baba Ayurveda site." : "Customer accounts"}
+              {customerApiEnabled ? "Use an email code or choose Google on the next screen." : localPreview ? "Local preview. Customer sign-in is available on the live Baba Ayurveda site." : "Customer accounts"}
             </p>
             {(failed || params.has("error")) && (
               <p role="alert" className="mt-4 text-sm text-red-800">Sign-in was interrupted. Please try again.</p>
             )}
             {customerApiEnabled ? (
-              <form className="mt-7 space-y-4" onSubmit={continueWithEmail}>
+              <form className="mt-7 space-y-4" onSubmit={(event) => {
+                event.preventDefault();
+                void startSignIn(String(new FormData(event.currentTarget).get("email") ?? "").trim());
+              }}>
                 <div>
                   <label htmlFor="sign-in-email" className="mb-2 block text-sm font-semibold">Email address</label>
                   <input id="sign-in-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required
@@ -65,6 +68,10 @@ export function SignInPage({ customerApiEnabled, localPreview }: SignInPageProps
                 </div>
                 <button type="submit" disabled={pending} className={actionClass}>
                   {pending ? "Opening secure sign-in…" : "Continue with email"} <ArrowRight size={16} aria-hidden="true" />
+                </button>
+                <button type="button" disabled={pending} onClick={() => void startSignIn()}
+                  className="min-h-12 w-full rounded-full border border-brand-primary bg-white px-6 py-3 font-semibold disabled:opacity-60">
+                  Continue with Google
                 </button>
               </form>
             ) : localPreview ? (
