@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Montserrat, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Inter, Cormorant_Garamond, Montserrat, Tiro_Devanagari_Hindi } from "next/font/google";
 
 /**
  * Brand typefaces from Baba brand kit_v2.pdf (§05 & §06).
@@ -41,3 +41,5 @@ export const fontVariables = [
   tiroDevanagariHindi.variable,
 ].join(" ");
 
+
+export const accountFont = Inter({ subsets: ["latin"], display: "swap" });
